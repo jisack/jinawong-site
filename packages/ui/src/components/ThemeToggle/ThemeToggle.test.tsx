@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { bindThemeToggles, getTheme, THEME_STORAGE_KEY } from "../../lib/theme";
+import { bindThemeToggles, getTheme, THEME_COLORS, THEME_STORAGE_KEY } from "../../lib/theme";
 import { ThemeToggle } from "./ThemeToggle";
 
 describe("ThemeToggle", () => {
@@ -36,5 +36,20 @@ describe("ThemeToggle", () => {
     await userEvent.click(button);
     expect(document.documentElement.dataset.theme).toBe("light");
     expect(button).toHaveAttribute("aria-pressed", "false");
+  });
+
+  it("keeps <meta name=theme-color> in step with the theme", async () => {
+    document.body.innerHTML = "";
+    const meta = document.createElement("meta");
+    meta.name = "theme-color";
+    meta.content = THEME_COLORS.dark;
+    document.head.append(meta);
+    render(<ThemeToggle />);
+    const button = screen.getByRole("button", { name: "Dark theme" });
+    await userEvent.click(button);
+    expect(meta.content).toBe(THEME_COLORS.light);
+    await userEvent.click(button);
+    expect(meta.content).toBe(THEME_COLORS.dark);
+    meta.remove();
   });
 });

@@ -1,5 +1,5 @@
 ---
-// Dark header band for inner pages: the resume's navy header + orange edge.
+// Header band for inner pages: mesh + orange edge, like the resume header. Follows the theme.
 import MeshBackground from "./MeshBackground.astro";
 
 interface Props {
@@ -8,7 +8,7 @@ interface Props {
 const { labelledby } = Astro.props;
 ---
 
-<section class="page-hero jj-on-dark" aria-labelledby={labelledby}>
+<section class="page-hero" aria-labelledby={labelledby}>
   <MeshBackground variant="band" />
   <div class="container inner">
     <slot />

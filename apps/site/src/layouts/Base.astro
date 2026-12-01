@@ -44,11 +44,12 @@ const ogImage = new URL(SITE.ogImage, Astro.site);
     <meta property="og:image:alt" content="Jinawong Jino — Senior Full-Stack Engineer" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Apply the saved theme before first paint (no flash). Key matches THEME_STORAGE_KEY in @jj/ui. -->
+    <!-- Apply the saved theme before first paint (no flash). Key and colours match THEME_STORAGE_KEY / THEME_COLORS in @jj/ui. -->
     <script is:inline>
       try {
         const t = localStorage.getItem("jj-theme");
         if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+        if (t === "light") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f8fafc");
       } catch {
         // storage blocked: stay on the default (dark) theme
       }

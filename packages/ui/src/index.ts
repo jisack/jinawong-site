@@ -5,4 +5,13 @@ export { Timeline, type TimelineProps, type TimelineItem } from "./components/Ti
 export { MetricStat, type MetricStatProps } from "./components/MetricStat/MetricStat";
 export { SectionHeading, type SectionHeadingProps } from "./components/SectionHeading/SectionHeading";
 export { ThemeToggle, type ThemeToggleProps } from "./components/ThemeToggle/ThemeToggle";
-export { getTheme, setTheme, toggleTheme, THEME_STORAGE_KEY, bindThemeToggles, type Theme } from "./lib/theme";
+export {
+  getTheme,
+  setTheme,
+  toggleTheme,
+  syncThemeColor,
+  THEME_STORAGE_KEY,
+  THEME_COLORS,
+  bindThemeToggles,
+  type Theme,
+} from "./lib/theme";

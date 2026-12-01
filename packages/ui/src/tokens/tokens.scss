@@ -121,11 +121,6 @@
   @include dark;
 }
 
-// Force the dark palette inside a block (e.g. the hero band) in either theme.
-.jj-on-dark {
-  @include dark;
-}
-
 @media (prefers-reduced-motion: reduce) {
   :root {
     --jj-duration-fast: 0ms;

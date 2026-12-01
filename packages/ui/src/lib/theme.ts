@@ -5,6 +5,17 @@ export type Theme = "light" | "dark";
 
 export const THEME_STORAGE_KEY = "jj-theme";
 
+/**
+ * Browser UI colour (`<meta name="theme-color">`) per theme. Mirrors `--jj-color-bg`
+ * in tokens.scss; the inline script in the site's Base layout uses the same values.
+ */
+export const THEME_COLORS: Record<Theme, string> = { light: "#f8fafc", dark: "#070b14" };
+
+/** Point `<meta name="theme-color">` at the active theme so the mobile browser bar matches the page. */
+export function syncThemeColor(theme: Theme = getTheme()): void {
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLORS[theme]);
+}
+
 export function getTheme(): Theme {
   const explicit = document.documentElement.dataset.theme;
   if (explicit === "light" || explicit === "dark") return explicit;
@@ -14,6 +25,7 @@ export function getTheme(): Theme {
 
 export function setTheme(theme: Theme): void {
   document.documentElement.dataset.theme = theme;
+  syncThemeColor(theme);
   try {
     localStorage.setItem(THEME_STORAGE_KEY, theme);
   } catch {
