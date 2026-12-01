@@ -99,7 +99,7 @@ export const practices = [
   },
   {
     title: "Money paths, done carefully",
-    body: "Stripe subscriptions and billing history at GetPod [ยืนยัน: tier downgrade, cancel and refund lifecycle]. In my content studio every paid AI job records its cost, and a crash never resubmits a job — so nothing is charged twice.",
+    body: "Stripe subscriptions at GetPod: billing history, tier downgrades, cancellations and refunds. In my content studio every paid AI job records its cost, and a crash never resubmits a job — so nothing is charged twice.",
   },
   {
     title: "Gates, not heroics",
