@@ -16,10 +16,13 @@ export const profile = {
   education: "Bachelor’s Degree, Computer Information System, RMUTL (2012–2016)",
 } as const;
 
+/** Impact strip on the home page. Every number is already on the resume or a case study. */
 export const headlineStats = [
   { value: "10+", label: "years shipping web products" },
-  { value: "Top-3", label: "GetPod contributor, ~25% of ~9.5k commits" },
-  { value: "26", label: "GitHub Actions workflows owned" },
+  { value: "Top 3", label: "GetPod contributor, ~25% of ~9.5k commits" },
+  { value: "57%", label: "of desktop-app commits (main contributor)" },
+  { value: "26", label: "GitHub Actions workflows built and maintained" },
+  { value: "~230", label: "test files added at GetPod" },
   { value: "8+", label: "agents in my self-hosted AI fleet" },
 ] as const;
 
@@ -73,13 +76,16 @@ export const experience: ExperienceEntry[] = [
 ];
 
 export const toolbox = [
-  { area: "Frontend", items: "React, TypeScript, Next.js, Vite, Electron, Astro, Tailwind" },
-  { area: "Backend", items: "Go, Node.js, NestJS, Express, GraphQL, PostgreSQL, MongoDB, Stripe" },
-  { area: "Earlier backend", items: "PHP, Laravel, MySQL (20Scoops, 2016–2022)" },
-  { area: "Infra", items: "Docker, GitHub Actions, AWS, Cloudflare Pages, Linux, pm2, systemd" },
-  { area: "AI", items: "Claude Code, MCP, multi-agent orchestration, LLM-powered product features" },
-  { area: "Testing", items: "Vitest, Testing Library, Playwright, Jest" },
-] as const;
+  { area: "Frontend", items: ["React", "TypeScript", "Next.js", "Vite", "Electron", "Astro", "Tailwind"] },
+  {
+    area: "Backend",
+    items: ["Go", "Node.js", "NestJS", "Express", "GraphQL", "PostgreSQL", "MongoDB", "Stripe"],
+  },
+  { area: "Infra", items: ["Docker", "GitHub Actions", "AWS", "Cloudflare Pages", "Linux", "pm2", "systemd"] },
+  { area: "AI", items: ["Claude Code", "MCP", "Multi-agent orchestration", "LLM-powered product features"] },
+  { area: "Testing", items: ["Vitest", "Testing Library", "Playwright", "Jest"] },
+  { area: "Earlier backend", items: ["PHP", "Laravel", "MySQL"], note: "20Scoops, 2016–2022" },
+] as const satisfies readonly { area: string; items: readonly string[]; note?: string }[];
 
 /** "How I develop" on /about. Every point maps to a case study or the resume. */
 export const practices = [

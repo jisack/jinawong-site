@@ -4,31 +4,47 @@
   max-width: var(--jj-prose-width);
 }
 
+// Orange bar + uppercase label — the resume's section marker.
 .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--jj-space-3);
   margin: 0;
   color: var(--jj-color-accent);
   font-family: var(--jj-font-mono);
   font-size: var(--jj-text-xs);
   font-weight: var(--jj-weight-medium);
-  letter-spacing: var(--jj-tracking-wide);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+
+  &::before {
+    content: "";
+    flex: none;
+    width: var(--jj-space-6);
+    height: 3px;
+    background: currentColor;
+    border-radius: 2px;
+  }
 }
 
 .title {
   margin: 0;
   color: var(--jj-color-text);
-  font-weight: var(--jj-weight-semibold);
-  letter-spacing: var(--jj-tracking-tight);
+  font-family: var(--jj-font-display);
+  font-weight: var(--jj-weight-bold);
+  letter-spacing: -0.03em;
   line-height: var(--jj-leading-tight);
   text-wrap: balance;
 }
 
 .level1 .title {
-  font-size: var(--jj-text-3xl);
+  font-size: var(--jj-text-4xl);
+  line-height: 1;
 }
 
 .level2 .title {
-  font-size: var(--jj-text-2xl);
+  font-size: var(--jj-text-3xl);
+  line-height: 1.05;
 }
 
 .level3 .title {

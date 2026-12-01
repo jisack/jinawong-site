@@ -2,61 +2,71 @@
 import { Button, SectionHeading, Timeline } from "@jj/ui";
 import { Picture } from "astro:assets";
 import photo from "../assets/jinawong-jino.jpg";
+import ContactCta from "../components/ContactCta.astro";
 import ContactForm from "../components/ContactForm.astro";
 import Icon from "../components/Icon.astro";
-import { experience, practices, profile, toolbox } from "../data/profile";
+import PageHero from "../components/PageHero.astro";
+import StackGrid from "../components/StackGrid.astro";
+import { experience, practices, profile } from "../data/profile";
 import Base from "../layouts/Base.astro";
 import { SITE } from "../site.config";
 ---
 
 <Base title="About" description="Experience, toolbox and how I work — Jinawong Jino, senior full-stack engineer.">
-  <section class="section container intro">
-    <SectionHeading level={1} eyebrow="About" title="Full-stack, end to end" />
+  <PageHero labelledby="about-title">
     <div class="bio">
-      <Picture
-        src={photo}
-        alt={profile.name}
-        formats={["avif", "webp"]}
-        widths={[160, 224, 320, 448]}
-        sizes="(min-width: 48rem) 224px, 160px"
-        width={224}
-        height={224}
-        loading="eager"
-        class="portrait"
-      />
-      <div class="prose">
-        <p>
-          I'm a senior full-stack engineer based in Thailand, working remotely. For 10+ years I've shipped web products
-          across the stack — React and TypeScript on the front, Go and Node.js behind it, and the CI/CD and
-          infrastructure that get it to production.
-        </p>
-        <p>
-          At Crown Labs I'm one of the top three contributors to the GetPod monorepo. Before that I spent six years at
-          20Scoops, building products for startups in a Hamburg-based venture portfolio with German founders and product
-          owners.
-        </p>
-        <p>
-          I work AI-native: Claude Code with repo-level conventions and custom skills, and every change reviewed and
-          test-gated. I also build that tooling myself — I run a self-hosted fleet of specialized agents and contribute
-          to claude-gateway.
-        </p>
+      <div class="ring">
+        <Picture
+          src={photo}
+          alt={profile.name}
+          formats={["avif", "webp"]}
+          widths={[160, 224, 320, 448]}
+          sizes="(min-width: 48rem) 224px, 160px"
+          width={224}
+          height={224}
+          loading="eager"
+          class="portrait"
+        />
+      </div>
+      <div>
+        <p class="kicker">About</p>
+        <h1 id="about-title">Full-stack, end to end.</h1>
+        <div class="prose intro">
+          <p>
+            I'm a senior full-stack engineer based in Thailand, working remotely. For 10+ years I've shipped web
+            products across the stack — React and TypeScript on the front, Go and Node.js behind it, and the CI/CD and
+            infrastructure that get it to production.
+          </p>
+          <p>
+            At Crown Labs I'm one of the top three contributors to the GetPod monorepo. Before that I spent six years at
+            20Scoops, building products for startups in a Hamburg-based venture portfolio with German founders and
+            product owners.
+          </p>
+          <p>
+            I work AI-native: Claude Code with repo-level conventions and custom skills, and every change reviewed and
+            test-gated. I also build that tooling myself — I run a self-hosted fleet of specialized agents and
+            contribute to claude-gateway.
+          </p>
+        </div>
+        <div class="ctas">
+          <Button href={`mailto:${profile.email}`}>
+            <Icon name="mail" slot="leadingIcon" />
+            Email me
+          </Button>
+          <Button href={SITE.resumePath} variant="secondary" download>
+            <Icon name="download" slot="leadingIcon" />
+            Resume (PDF)
+          </Button>
+        </div>
       </div>
     </div>
-    <div class="ctas">
-      <Button href={`mailto:${profile.email}`}>
-        <Icon name="mail" slot="leadingIcon" />
-        {profile.email}
-      </Button>
-      <Button href={SITE.resumePath} variant="secondary" download>
-        <Icon name="download" slot="leadingIcon" />
-        Resume (PDF)
-      </Button>
-    </div>
-  </section>
+  </PageHero>
 
-  <section class="section container stack" aria-labelledby="exp-title">
+  <section class="section container exp" aria-labelledby="exp-title">
     <SectionHeading id="exp-title" eyebrow="Experience" title="Where I've worked" />
-    <Timeline items={experience} />
+    <div data-reveal>
+      <Timeline items={experience} />
+    </div>
   </section>
 
   <section class="section container stack" aria-labelledby="dev-title">
@@ -66,114 +76,136 @@ import { SITE } from "../site.config";
       title="How I develop"
       description="The habits behind the work — the same on a team codebase, a client project or my own servers."
     />
-    <ul class="practices">
-      {practices.map((p) => (
-        <li>
+    <ol class="practices">
+      {practices.map((p, i) => (
+        <li data-reveal style={`--reveal-delay: ${i % 2}`}>
+          <span class="n" aria-hidden="true">
+            {String(i + 1).padStart(2, "0")}
+          </span>
           <h3>{p.title}</h3>
           <p>{p.body}</p>
         </li>
       ))}
-    </ul>
+    </ol>
   </section>
 
   <section class="section container stack" aria-labelledby="tools-title">
     <SectionHeading id="tools-title" eyebrow="Toolbox" title="What I use" />
-    <dl class="toolbox">
-      {toolbox.map((t) => (
-        <div>
-          <dt class="mono-label">{t.area}</dt>
-          <dd>{t.items}</dd>
-        </div>
-      ))}
-    </dl>
+    <StackGrid />
     <p class="muted small">
       {profile.education} · {profile.languages}
     </p>
   </section>
 
   {SITE.contact.enabled && <ContactForm />}
+  <ContactCta />
 </Base>
 
 <style lang="scss">
-  .intro {
-    display: grid;
-    gap: var(--jj-space-8);
-  }
-
   .bio {
     display: grid;
-    gap: var(--jj-space-6);
+    gap: var(--jj-space-8);
     align-items: start;
 
     @media (min-width: 48rem) {
       grid-template-columns: auto minmax(0, 1fr);
-      gap: var(--jj-space-10);
+      gap: var(--jj-space-12);
     }
   }
 
-  // 160px on phones, 224px from tablet up.
-  .portrait {
+  h1 {
+    margin: var(--jj-space-5) 0 0;
+    font-size: var(--jj-text-4xl);
+    font-weight: var(--jj-weight-bold);
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+
+  .ring {
     width: calc(var(--jj-space-24) + var(--jj-space-16));
-    height: auto;
-    aspect-ratio: 1;
-    border: 1px solid var(--jj-color-border);
-    border-radius: var(--jj-radius-pill);
-    background: var(--jj-color-surface);
-    object-fit: cover;
+    padding: 5px;
+    background: conic-gradient(
+      from 200deg,
+      var(--jj-color-accent),
+      transparent 40%,
+      var(--jj-color-glow-2),
+      var(--jj-color-accent)
+    );
+    border-radius: 50%;
 
     @media (min-width: 48rem) {
       width: calc(var(--jj-space-24) * 2 + var(--jj-space-8));
     }
   }
 
+  .portrait {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    border: 4px solid var(--jj-color-bg);
+    border-radius: 50%;
+    background: var(--jj-color-surface);
+    object-fit: cover;
+  }
+
+  .intro {
+    margin-top: var(--jj-space-6);
+    color: var(--jj-color-text-muted);
+    font-size: var(--jj-text-lg);
+  }
+
   .ctas {
     display: flex;
     flex-wrap: wrap;
     gap: var(--jj-space-3);
+    margin-top: var(--jj-space-8);
+  }
+
+  .exp {
+    display: grid;
+    gap: var(--jj-space-10);
   }
 
   .practices {
     display: grid;
-    gap: var(--jj-space-5);
+    gap: var(--jj-space-4);
     margin: 0;
     padding: 0;
     list-style: none;
 
     @media (min-width: 48rem) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--jj-space-5);
     }
 
     li {
-      padding-top: var(--jj-space-3);
-      border-top: 1px solid var(--jj-color-border);
+      position: relative;
+      padding: var(--jj-space-6);
+      background: var(--jj-color-surface);
+      border: 1px solid var(--jj-color-border);
+      border-radius: var(--jj-radius-lg);
+      transition: border-color var(--jj-duration-base) var(--jj-ease);
+
+      &:hover {
+        border-color: var(--jj-color-accent);
+      }
+    }
+
+    .n {
+      color: var(--jj-color-accent);
+      font-family: var(--jj-font-mono);
+      font-size: var(--jj-text-sm);
     }
 
     h3 {
-      margin: 0;
-      font-size: var(--jj-text-lg);
+      margin: var(--jj-space-2) 0 0;
+      font-size: var(--jj-text-xl);
+      letter-spacing: -0.02em;
     }
 
     p {
-      margin: var(--jj-space-2) 0 0;
-    }
-  }
-
-  .toolbox {
-    display: grid;
-    gap: var(--jj-space-5);
-    margin: 0;
-
-    @media (min-width: 48rem) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    div {
-      padding-top: var(--jj-space-3);
-      border-top: 1px solid var(--jj-color-border);
-    }
-
-    dd {
-      margin: var(--jj-space-2) 0 0;
+      margin: var(--jj-space-3) 0 0;
+      color: var(--jj-color-text-muted);
     }
   }
 

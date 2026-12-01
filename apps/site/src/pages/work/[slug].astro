@@ -2,6 +2,7 @@
 import { render } from "astro:content";
 import { MetricStat, Tag } from "@jj/ui";
 import Icon from "../../components/Icon.astro";
+import PageHero from "../../components/PageHero.astro";
 import Base from "../../layouts/Base.astro";
 import { caseStudyHref, getCaseStudies, type CaseStudy } from "../../lib/caseStudies";
 
@@ -24,52 +25,54 @@ const { Content } = await render(entry);
 ---
 
 <Base title={data.title} description={data.summary} type="article">
-  <article class="container article">
+  <PageHero labelledby="cs-title">
     <a class="back" href="/work/">
       <Icon name="arrow-left" size={16} /> All work
     </a>
-
     <header class="head">
-      <p class="mono-label">
+      <p class="kicker">
         {data.org} · {data.period}
       </p>
-      <h1>{data.title}</h1>
+      <h1 id="cs-title">{data.title}</h1>
       <p class="summary">{data.summary}</p>
     </header>
-
-    <dl class="facts">
-      <div>
-        <dt class="mono-label">Role</dt>
-        <dd>{data.role}</dd>
-      </div>
-      <div class="facts-stack">
-        <dt class="mono-label">Stack</dt>
-        <dd>
-          <ul class="tags" aria-label="Stack">
-            {data.stack.map((t) => (
-              <li>
-                <Tag>{t}</Tag>
-              </li>
-            ))}
-          </ul>
-        </dd>
-      </div>
-    </dl>
-
     {data.metrics.length > 0 && (
-      <div class="stats metrics">
+      <div class="metrics">
         {data.metrics.map((m) => (
           <MetricStat value={m.value} label={m.label} />
         ))}
       </div>
     )}
+  </PageHero>
+
+  <article class="container article">
+    <aside class="side" aria-label="Project facts">
+      <dl class="facts">
+        <div>
+          <dt class="mono-label">Role</dt>
+          <dd>{data.role}</dd>
+        </div>
+        <div class="facts-stack">
+          <dt class="mono-label">Stack</dt>
+          <dd>
+            <ul class="tags" aria-label="Stack">
+              {data.stack.map((t) => (
+                <li>
+                  <Tag variant="accent">{t}</Tag>
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      </dl>
+    </aside>
 
     <div class="prose body">
       <h2>The problem</h2>
-      <p>{data.problem}</p>
+      <p class="problem">{data.problem}</p>
       <Content />
       <h2>Outcome</h2>
-      <ul>
+      <ul class="outcome">
         {data.outcome.map((o) => (
           <li>{o}</li>
         ))}
@@ -77,19 +80,17 @@ const { Content } = await render(entry);
     </div>
 
     <nav class="next" aria-label="Next case study">
-      <span class="mono-label">Next</span>
       <a href={caseStudyHref(next)}>
-        {next.data.title} <Icon name="arrow-right" size={16} />
+        <span class="kicker">Next case study</span>
+        <span class="next-title">{next.data.title}</span>
+        <span class="next-summary">{next.data.summary}</span>
+        <Icon name="arrow-right" size={28} />
       </a>
     </nav>
   </article>
 </Base>
 
 <style lang="scss">
-  .article {
-    padding-block: var(--jj-space-10) var(--jj-space-20);
-  }
-
   .back {
     display: inline-flex;
     align-items: center;
@@ -100,77 +101,161 @@ const { Content } = await render(entry);
     text-decoration: none;
 
     &:hover {
-      color: var(--jj-color-text);
+      color: var(--jj-color-accent);
     }
   }
 
   .head {
-    max-width: var(--jj-prose-width);
+    max-width: 56rem;
     margin-top: var(--jj-space-8);
 
     h1 {
-      margin: var(--jj-space-3) 0 0;
-      font-size: var(--jj-text-3xl);
-      font-weight: var(--jj-weight-semibold);
-      letter-spacing: -0.03em;
-      line-height: 1.08;
+      margin: var(--jj-space-5) 0 0;
+      font-size: var(--jj-text-4xl);
+      font-weight: var(--jj-weight-bold);
+      letter-spacing: -0.045em;
+      line-height: 1;
     }
   }
 
   .summary {
-    margin: var(--jj-space-4) 0 0;
+    max-width: var(--jj-prose-width);
+    margin: var(--jj-space-6) 0 0;
     color: var(--jj-color-text-muted);
-    font-size: var(--jj-text-lg);
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
     line-height: var(--jj-leading-snug);
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--jj-space-4);
+    max-width: 48rem;
+    margin-top: var(--jj-space-10);
+  }
+
+  .article {
+    display: grid;
+    gap: var(--jj-space-8);
+    padding-block: var(--jj-space-12) var(--jj-space-20);
+
+    @media (min-width: 64rem) {
+      grid-template-columns: minmax(0, var(--jj-prose-width)) minmax(0, 20rem);
+      justify-content: space-between;
+      gap: var(--jj-space-16);
+    }
+  }
+
+  .side {
+    @media (min-width: 64rem) {
+      grid-row: 1 / span 2;
+      grid-column: 2;
+      align-self: start;
+      position: sticky;
+      top: var(--jj-space-24);
+    }
   }
 
   .facts {
     display: grid;
     gap: var(--jj-space-5);
     max-width: var(--jj-prose-width);
-    margin: var(--jj-space-10) 0 0;
-    padding-block: var(--jj-space-5);
-    border-block: 1px solid var(--jj-color-border);
+    margin: 0;
+    padding: var(--jj-space-6);
+    background: var(--jj-color-surface);
+    border: 1px solid var(--jj-color-border);
+    border-radius: var(--jj-radius-lg);
 
-    @media (min-width: 40rem) {
-      grid-template-columns: 12rem 1fr;
+    @media (min-width: 40rem) and (max-width: 63.99rem) {
+      grid-template-columns: 10rem 1fr;
     }
 
     dd {
       margin: var(--jj-space-2) 0 0;
-    }
-  }
-
-  .metrics {
-    max-width: var(--jj-prose-width);
-    margin-top: var(--jj-space-8);
-
-    @media (min-width: 48rem) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      font-weight: var(--jj-weight-medium);
     }
   }
 
   .body {
-    margin-top: var(--jj-space-4);
+    grid-column: 1;
+    margin-top: calc(-1 * var(--jj-space-8));
+
+    :global(h2) {
+      display: flex;
+      align-items: center;
+      gap: var(--jj-space-3);
+      font-size: var(--jj-text-2xl);
+      font-weight: var(--jj-weight-bold);
+      letter-spacing: -0.02em;
+
+      &::before {
+        content: "";
+        flex: none;
+        width: var(--jj-space-5);
+        height: 3px;
+        background: var(--jj-color-accent);
+        border-radius: 2px;
+      }
+    }
+
+    :global(li::marker) {
+      color: var(--jj-color-accent);
+    }
+  }
+
+  .problem {
+    padding-left: var(--jj-space-5);
+    border-left: 3px solid var(--jj-color-accent);
+    font-size: var(--jj-text-lg);
   }
 
   .next {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--jj-space-3);
+    grid-column: 1;
     max-width: var(--jj-prose-width);
-    margin-top: var(--jj-space-16);
-    padding-top: var(--jj-space-6);
-    border-top: 1px solid var(--jj-color-border);
+    margin-top: var(--jj-space-8);
 
     a {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--jj-space-2);
-      font-size: var(--jj-text-lg);
-      font-weight: var(--jj-weight-medium);
+      position: relative;
+      display: grid;
+      gap: var(--jj-space-3);
+      padding: var(--jj-space-8);
+      padding-right: var(--jj-space-16);
+      background:
+        radial-gradient(120% 100% at 100% 0%, var(--jj-color-accent-soft), transparent 60%), var(--jj-color-surface);
+      border: 1px solid var(--jj-color-border);
+      border-radius: var(--jj-radius-lg);
+      color: var(--jj-color-text);
       text-decoration: none;
+      transition:
+        border-color var(--jj-duration-base) var(--jj-ease),
+        box-shadow var(--jj-duration-base) var(--jj-ease),
+        transform var(--jj-duration-base) var(--jj-ease);
+
+      &:hover {
+        border-color: var(--jj-color-accent);
+        box-shadow: var(--jj-shadow-glow);
+        transform: translateY(-3px);
+      }
+
+      > :global(svg) {
+        position: absolute;
+        top: 50%;
+        right: var(--jj-space-6);
+        color: var(--jj-color-accent);
+        transform: translateY(-50%);
+      }
     }
+  }
+
+  .next-title {
+    font-family: var(--jj-font-display);
+    font-size: var(--jj-text-2xl);
+    font-weight: var(--jj-weight-bold);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .next-summary {
+    color: var(--jj-color-text-muted);
   }
 </style>

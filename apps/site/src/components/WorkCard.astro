@@ -1,0 +1,278 @@
+---
+// Large case-study card: index number, headline metric, stack, hover glow.
+// The title link stretches over the card, so the whole card is one target.
+import Icon from "./Icon.astro";
+import { caseStudyHref, type CaseStudy } from "../lib/caseStudies";
+
+interface Props {
+  study: CaseStudy;
+  index: number;
+  featured?: boolean;
+  headingLevel?: 2 | 3;
+}
+
+const { study, index, featured = false, headingLevel = 3 } = Astro.props;
+const { data } = study;
+const Heading = `h${headingLevel}` as const;
+const metric = data.metrics[0];
+const num = String(index + 1).padStart(2, "0");
+---
+
+<li class:list={["card", { featured }]} data-reveal style={`--reveal-delay: ${index % 2}`}>
+  <span class="num" aria-hidden="true">
+    {num}
+  </span>
+  <div class="main">
+    <p class="eyebrow">
+      {data.org} · {data.period}
+    </p>
+    <Heading class="title">
+      <a href={caseStudyHref(study)}>{data.title}</a>
+    </Heading>
+    <p class="summary">{data.summary}</p>
+    <ul class="stack" aria-label="Stack">
+      {data.stack.slice(0, featured ? 6 : 4).map((t) => (
+        <li>{t}</li>
+      ))}
+    </ul>
+  </div>
+  <div class="side">
+    {metric && (
+      <p class="metric">
+        <span class="value">{metric.value}</span>
+        <span class="label">{metric.label}</span>
+      </p>
+    )}
+    <span class="go" aria-hidden="true">
+      Read case study <Icon name="arrow-up-right" size={16} />
+    </span>
+  </div>
+</li>
+
+<style lang="scss">
+  .card {
+    position: relative;
+    display: grid;
+    gap: var(--jj-space-6);
+    align-content: start;
+    min-height: 100%;
+    padding: var(--jj-space-8) var(--jj-space-6) var(--jj-space-6);
+    overflow: hidden;
+    background:
+      radial-gradient(120% 80% at 100% 0%, var(--jj-color-accent-soft), transparent 60%), var(--jj-color-surface);
+    border: 1px solid var(--jj-color-border);
+    border-radius: var(--jj-radius-lg);
+    isolation: isolate;
+    list-style: none;
+    transition:
+      border-color var(--jj-duration-base) var(--jj-ease),
+      box-shadow var(--jj-duration-base) var(--jj-ease),
+      transform var(--jj-duration-base) var(--jj-ease);
+
+    @media (min-width: 48rem) {
+      padding: var(--jj-space-10) var(--jj-space-8) var(--jj-space-8);
+    }
+
+    // Accent edge that grows on hover.
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--jj-color-accent);
+      transform: scaleX(0.12);
+      transform-origin: left;
+      transition: transform var(--jj-duration-slow) var(--jj-ease);
+    }
+
+    &:hover,
+    &:focus-within {
+      border-color: var(--jj-color-border-strong);
+      box-shadow: var(--jj-shadow-glow);
+      transform: translateY(-4px);
+
+      &::before {
+        transform: scaleX(1);
+      }
+
+      .go {
+        color: var(--jj-color-accent);
+      }
+
+      .go :global(svg) {
+        transform: translate(3px, -3px);
+      }
+
+      .num {
+        color: var(--jj-color-accent-soft-text);
+        opacity: 0.25;
+      }
+    }
+
+    &:has(a:focus-visible) {
+      box-shadow: var(--jj-focus-ring);
+    }
+  }
+
+  .num {
+    position: absolute;
+    top: var(--jj-space-2);
+    right: var(--jj-space-5);
+    z-index: -1;
+    color: var(--jj-color-border-strong);
+    font-family: var(--jj-font-display);
+    font-size: clamp(4rem, 3rem + 4vw, 7rem);
+    font-weight: var(--jj-weight-bold);
+    letter-spacing: -0.05em;
+    line-height: 1;
+    opacity: 0.35;
+    transition:
+      color var(--jj-duration-base) var(--jj-ease),
+      opacity var(--jj-duration-base) var(--jj-ease);
+  }
+
+  .main {
+    display: grid;
+    gap: var(--jj-space-3);
+    align-content: start;
+  }
+
+  .eyebrow {
+    margin: 0;
+    color: var(--jj-color-accent);
+    font-family: var(--jj-font-mono);
+    font-size: var(--jj-text-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .title {
+    margin: 0;
+    max-width: 22ch;
+    font-size: var(--jj-text-2xl);
+    font-weight: var(--jj-weight-bold);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+
+    a {
+      color: var(--jj-color-text);
+      text-decoration: none;
+
+      &:focus-visible {
+        outline: none;
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+      }
+    }
+  }
+
+  .summary {
+    max-width: 52ch;
+    margin: 0;
+    color: var(--jj-color-text-muted);
+    line-height: var(--jj-leading-body);
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--jj-space-2);
+    margin: var(--jj-space-2) 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      padding: var(--jj-space-1) var(--jj-space-3);
+      background: var(--jj-color-surface-2);
+      border: 1px solid var(--jj-color-border);
+      border-radius: var(--jj-radius-pill);
+      color: var(--jj-color-text-muted);
+      font-family: var(--jj-font-mono);
+      font-size: var(--jj-text-xs);
+    }
+  }
+
+  .side {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--jj-space-4);
+    margin-top: auto;
+    padding-top: var(--jj-space-5);
+    border-top: 1px solid var(--jj-color-border);
+  }
+
+  .metric {
+    display: grid;
+    margin: 0;
+  }
+
+  .value {
+    color: var(--jj-color-text);
+    font-family: var(--jj-font-display);
+    font-size: var(--jj-text-2xl);
+    font-weight: var(--jj-weight-bold);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .label {
+    color: var(--jj-color-text-muted);
+    font-size: var(--jj-text-sm);
+  }
+
+  .go {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--jj-space-2);
+    color: var(--jj-color-text-muted);
+    font-size: var(--jj-text-sm);
+    font-weight: var(--jj-weight-medium);
+    transition: color var(--jj-duration-base) var(--jj-ease);
+
+    :global(svg) {
+      transition: transform var(--jj-duration-base) var(--jj-ease);
+    }
+  }
+
+  // Featured: full width, copy left, metric right.
+  .featured {
+    @media (min-width: 64rem) {
+      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 1fr) 16rem;
+      gap: var(--jj-space-12);
+      padding: var(--jj-space-12);
+
+      .title {
+        font-size: var(--jj-text-3xl);
+      }
+
+      .summary {
+        font-size: var(--jj-text-lg);
+      }
+
+      .side {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-end;
+        padding-top: 0;
+        padding-left: var(--jj-space-8);
+        border-top: 0;
+        border-left: 1px solid var(--jj-color-border);
+      }
+
+      .value {
+        font-size: var(--jj-text-4xl);
+        line-height: 1;
+      }
+    }
+  }
+</style>

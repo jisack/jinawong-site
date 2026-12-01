@@ -1,0 +1,90 @@
+---
+import { toolbox } from "../data/profile";
+---
+
+<ul class="stack-grid">
+  {toolbox.map((group, i) => (
+    <li data-reveal style={`--reveal-delay: ${i % 3}`}>
+      <h3>{group.area}</h3>
+      <ul class="chips">
+        {group.items.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+      {"note" in group && <p class="note">{group.note}</p>}
+    </li>
+  ))}
+</ul>
+
+<style lang="scss">
+  .stack-grid {
+    display: grid;
+    gap: var(--jj-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: 40rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (min-width: 64rem) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    > li {
+      padding: var(--jj-space-6);
+      background: var(--jj-color-surface);
+      border: 1px solid var(--jj-color-border);
+      border-radius: var(--jj-radius-lg);
+      transition: border-color var(--jj-duration-base) var(--jj-ease);
+
+      &:hover {
+        border-color: var(--jj-color-accent);
+      }
+    }
+  }
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--jj-space-3);
+    margin: 0 0 var(--jj-space-4);
+    font-size: var(--jj-text-sm);
+    font-weight: var(--jj-weight-bold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    &::before {
+      content: "";
+      width: var(--jj-space-4);
+      height: 3px;
+      background: var(--jj-color-accent);
+      border-radius: 2px;
+    }
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--jj-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      padding: var(--jj-space-1) var(--jj-space-3);
+      background: var(--jj-color-surface-2);
+      border: 1px solid var(--jj-color-border);
+      border-radius: var(--jj-radius-sm);
+      font-size: var(--jj-text-sm);
+    }
+  }
+
+  .note {
+    margin: var(--jj-space-3) 0 0;
+    color: var(--jj-color-text-muted);
+    font-family: var(--jj-font-mono);
+    font-size: var(--jj-text-xs);
+  }
+</style>

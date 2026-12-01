@@ -1,0 +1,110 @@
+---
+import { Button } from "@jj/ui";
+import Icon from "./Icon.astro";
+import MeshBackground from "./MeshBackground.astro";
+import { profile } from "../data/profile";
+import { SITE } from "../site.config";
+---
+
+<section id="contact" class="cta jj-on-dark" aria-labelledby="contact-title">
+  <MeshBackground variant="band" />
+  <div class="container inner" data-reveal>
+    <p class="kicker">Contact</p>
+    <h2 id="contact-title">Let's build something that ships.</h2>
+    <p class="lede">Email is the fastest way to reach me. The resume has the full history.</p>
+    <div class="actions">
+      <Button href={`mailto:${profile.email}`} size="lg">
+        <Icon name="mail" slot="leadingIcon" />
+        {profile.email}
+      </Button>
+      <Button href={SITE.resumePath} variant="secondary" size="lg" download>
+        <Icon name="download" slot="leadingIcon" />
+        Resume (PDF)
+      </Button>
+    </div>
+    <ul class="links">
+      <li>
+        <a href={profile.links.linkedin} rel="me">
+          <Icon name="linkedin" /> LinkedIn
+        </a>
+      </li>
+      <li>
+        <a href={profile.links.github} rel="me">
+          <Icon name="github" /> GitHub
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style lang="scss">
+  .cta {
+    position: relative;
+    isolation: isolate;
+    color: var(--jj-color-text);
+    scroll-margin-top: var(--jj-space-16);
+  }
+
+  .inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: start;
+    gap: var(--jj-space-5);
+    padding-block: var(--jj-space-20);
+
+    @media (min-width: 48rem) {
+      padding-block: var(--jj-space-24);
+    }
+  }
+
+  h2 {
+    max-width: 18ch;
+    margin: 0;
+    font-size: var(--jj-text-4xl);
+    font-weight: var(--jj-weight-bold);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .lede {
+    max-width: 40rem;
+    margin: 0;
+    color: var(--jj-color-text-muted);
+    font-size: var(--jj-text-lg);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--jj-space-3);
+    margin-top: var(--jj-space-3);
+
+    // Long email address: let it wrap on narrow phones.
+    :global(a) {
+      max-width: 100%;
+      white-space: normal;
+    }
+  }
+
+  .links {
+    display: flex;
+    gap: var(--jj-space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--jj-space-2);
+      min-height: 2.75rem;
+      color: var(--jj-color-text-muted);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--jj-color-accent);
+      }
+    }
+  }
+</style>

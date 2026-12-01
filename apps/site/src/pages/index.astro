@@ -1,167 +1,236 @@
 ---
-import { Button, Card, MetricStat, SectionHeading } from "@jj/ui";
+import { Button, MetricStat, SectionHeading, Timeline } from "@jj/ui";
 import { Picture } from "astro:assets";
 import photo from "../assets/jinawong-jino.jpg";
+import ContactCta from "../components/ContactCta.astro";
 import Icon from "../components/Icon.astro";
-import { headlineStats, profile } from "../data/profile";
+import MeshBackground from "../components/MeshBackground.astro";
+import StackGrid from "../components/StackGrid.astro";
+import WorkCard from "../components/WorkCard.astro";
+import { experience, headlineStats, profile, toolbox } from "../data/profile";
 import Base from "../layouts/Base.astro";
-import { caseStudyHref, getCaseStudies } from "../lib/caseStudies";
+import { getCaseStudies } from "../lib/caseStudies";
 import { SITE } from "../site.config";
 
 const studies = await getCaseStudies();
-// The four "What I've built" highlights from the resume.
-const highlights = studies.slice(0, 4);
-const more = studies.slice(4);
+// Decorative ticker: every tool from the toolbox, rendered twice for a seamless loop.
+const ticker = toolbox.flatMap((g) => g.items);
 ---
 
 <Base>
-  <section class="hero container" aria-labelledby="hero-title">
-    <div class="hero-id">
-      <Picture
-        src={photo}
-        alt={profile.name}
-        formats={["avif", "webp"]}
-        widths={[120, 144, 240, 288]}
-        sizes="(min-width: 48rem) 144px, 120px"
-        width={144}
-        height={144}
-        loading="eager"
-        class="avatar"
-      />
-      <div>
-        <p class="mono-label">
+  <section class="hero jj-on-dark" aria-labelledby="hero-title">
+    <MeshBackground />
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="kicker">
           {profile.title} · {profile.location}
         </p>
-        <h1 id="hero-title">{profile.name}</h1>
+        <h1 id="hero-title">
+          <span class="first">Jinawong</span>
+          <span class="last">
+            Jino
+            <span class="dot" aria-hidden="true">
+              .
+            </span>
+          </span>
+        </h1>
+        <p class="lede">{profile.valueProp}</p>
+        <div class="ctas">
+          <Button href="#work" size="lg">
+            View work
+            <Icon name="arrow-down" slot="trailingIcon" />
+          </Button>
+          <Button href={SITE.resumePath} variant="secondary" size="lg" download>
+            <Icon name="download" slot="leadingIcon" />
+            Resume
+          </Button>
+          <Button href="#contact" variant="ghost" size="lg">
+            <Icon name="mail" slot="leadingIcon" />
+            Contact
+          </Button>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="ring">
+          <Picture
+            src={photo}
+            alt={profile.name}
+            formats={["avif", "webp"]}
+            widths={[200, 280, 400, 560]}
+            sizes="(min-width: 64rem) 280px, 200px"
+            width={280}
+            height={280}
+            loading="eager"
+            fetchpriority="high"
+            class="avatar"
+          />
+        </div>
+        <div class="term" aria-hidden="true">
+          <div class="term-bar">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <pre><code><span class="p">~ $</span> whoami
+<span class="o">senior full-stack engineer · 10+ years</span>
+<span class="p">~ $</span> cat stack.txt
+<span class="o">React · TypeScript · Go · Node.js</span>
+<span class="p">~ $</span> ls work/
+<span class="o">getpod/  desktop-app/  ai-agents/</span>
+<span class="p">~ $</span> <span class="cursor"></span></code></pre>
+        </div>
       </div>
     </div>
-    <p class="lede">{profile.valueProp}</p>
-    <div class="ctas">
-      <Button href={`mailto:${profile.email}`} size="lg">
-        <Icon name="mail" slot="leadingIcon" />
-        Email me
-      </Button>
-      <Button href={SITE.resumePath} variant="secondary" size="lg" download>
-        Download resume
-      </Button>
-      <span class="social">
-        <a href={profile.links.linkedin} rel="me">
-          <Icon name="linkedin" /> LinkedIn
-        </a>
-        <a href={profile.links.github} rel="me">
-          <Icon name="github" /> GitHub
-        </a>
-      </span>
-    </div>
-    <div class="stats hero-stats">
-      {headlineStats.map((s) => (
-        <MetricStat value={s.value} label={s.label} />
-      ))}
-    </div>
+    <a class="scroll-cue" href="#impact">
+      <span class="visually-hidden">Skip to impact</span>
+      <Icon name="arrow-down" size={20} />
+    </a>
   </section>
 
-  <section class="section container stack" aria-labelledby="work-title">
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      {ticker.map((t) => (
+        <span>{t}</span>
+      ))}
+      {ticker.map((t) => (
+        <span class="dup">{t}</span>
+      ))}
+    </div>
+  </div>
+
+  <section id="impact" class="section container stack" aria-labelledby="impact-title">
     <SectionHeading
-      id="work-title"
-      eyebrow="What I've built"
-      title="Selected work"
-      description="Each one is a short case study: the problem, what I built, the stack and the outcome."
+      id="impact-title"
+      eyebrow="Impact"
+      title="Numbers from real work"
+      description="From the GetPod monorepo, its desktop app and CI, and the AI platform I run."
     />
-    <ul class="grid">
-      {highlights.map((s) => (
-        <Card
-          as="li"
-          href={caseStudyHref(s)}
-          eyebrow={`${s.data.org} · ${s.data.period}`}
-          title={s.data.title}
-          tags={s.data.stack.slice(0, 4)}
-        >
-          <p>{s.data.summary}</p>
-        </Card>
+    <ul class="impact">
+      {headlineStats.map((s, i) => (
+        <li data-reveal style={`--reveal-delay: ${i % 3}`}>
+          <MetricStat value={s.value} label={s.label} />
+        </li>
       ))}
     </ul>
-    {more.length > 0 && (
-      <p class="more">
-        Earlier:{" "}
-        {more.map((s, i) => (
-          <>
-            {i > 0 && " · "}
-            <a href={caseStudyHref(s)}>{s.data.title}</a>
-          </>
-        ))}{" "}
-        · <a href="/work/">All work</a>
-      </p>
-    )}
   </section>
 
-  <section class="section container split" aria-labelledby="site-title">
-    <SectionHeading
-      id="site-title"
-      eyebrow="This site"
-      title="Built like a team codebase"
-      description="A pnpm + Turborepo monorepo: an Astro site with React islands, a tested component library with Storybook, CI with Lighthouse budgets, and a Claude Code workflow that lets non-engineers add content safely."
-    />
-    <div class="split-actions">
-      <Button href="/how-this-site-is-built/" variant="secondary">
-        How it's built
+  <section id="work" class="section container stack" aria-labelledby="work-title">
+    <div class="head-row">
+      <SectionHeading
+        id="work-title"
+        eyebrow="Selected work"
+        title="What I've built"
+        description="Each one is a short case study: the problem, what I built, the stack and the outcome."
+      />
+      <a class="all" href="/work/">
+        All case studies <Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+    <ul class="work">
+      {studies.map((s, i) => (
+        <WorkCard study={s} index={i} featured={i === 0} />
+      ))}
+    </ul>
+  </section>
+
+  <section class="section container exp" aria-labelledby="exp-title">
+    <div class="exp-head">
+      <SectionHeading
+        id="exp-title"
+        eyebrow="Experience"
+        title="10+ years, end to end"
+        description="From web products for German startups to a cloud dev platform and my own AI agent fleet."
+      />
+      <Button href="/about/" variant="secondary">
+        More about me
         <Icon name="arrow-right" slot="trailingIcon" />
       </Button>
-      <Button href="/ui/" variant="ghost">
-        Component gallery
-      </Button>
+    </div>
+    <div data-reveal>
+      <Timeline items={experience} />
     </div>
   </section>
+
+  <section class="section container stack" aria-labelledby="stack-title">
+    <SectionHeading
+      id="stack-title"
+      eyebrow="Toolbox"
+      title="The stack I ship with"
+      description="Typed front to back, tested in CI, deployed by pipelines."
+    />
+    <StackGrid />
+  </section>
+
+  <section class="section container site-note" aria-labelledby="site-title">
+    <div data-reveal class="site-card">
+      <SectionHeading
+        id="site-title"
+        eyebrow="This site"
+        title="Built like a team codebase"
+        description="A pnpm + Turborepo monorepo: an Astro site with React islands, a tested component library with Storybook, CI with Lighthouse budgets, and a Claude Code workflow that lets non-engineers add content safely."
+      />
+      <div class="split-actions">
+        <Button href="/how-this-site-is-built/" variant="secondary">
+          How it's built
+          <Icon name="arrow-right" slot="trailingIcon" />
+        </Button>
+        <Button href="/ui/" variant="ghost">
+          Component gallery
+        </Button>
+      </div>
+    </div>
+  </section>
+
+  <ContactCta />
 </Base>
 
 <style lang="scss">
+  // ---------- hero ----------
   .hero {
-    padding-block: var(--jj-space-12) var(--jj-space-4);
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-height: calc(100svh - 4rem);
+    color: var(--jj-color-text);
+  }
 
-    @media (min-width: 48rem) {
-      padding-block: var(--jj-space-24) var(--jj-space-8);
-    }
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--jj-space-12);
+    align-items: center;
+    padding-block: var(--jj-space-12) var(--jj-space-16);
 
-    h1 {
-      margin: var(--jj-space-4) 0 0;
-      font-size: var(--jj-text-3xl);
-      font-weight: var(--jj-weight-semibold);
-      letter-spacing: -0.035em;
-      line-height: 1.05;
+    @media (min-width: 64rem) {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--jj-space-16);
+      padding-block: var(--jj-space-16) var(--jj-space-24);
     }
   }
 
-  .hero-id {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--jj-space-5);
+  h1 {
+    display: grid;
+    margin: var(--jj-space-6) 0 0;
+    font-size: var(--jj-text-hero);
+    font-weight: var(--jj-weight-bold);
+    letter-spacing: -0.055em;
+    line-height: 0.88;
 
-    @media (min-width: 48rem) {
-      flex-direction: row;
-      align-items: center;
-      gap: var(--jj-space-8);
+    .last {
+      color: var(--jj-color-accent);
     }
-  }
 
-  // 120px on phones, 144px from tablet up.
-  .avatar {
-    flex: none;
-    width: calc(var(--jj-space-20) + var(--jj-space-10));
-    height: auto;
-    aspect-ratio: 1;
-    border: 1px solid var(--jj-color-border);
-    border-radius: var(--jj-radius-pill);
-    background: var(--jj-color-surface);
-    object-fit: cover;
-
-    @media (min-width: 48rem) {
-      width: calc(var(--jj-space-24) + var(--jj-space-12));
+    .dot {
+      color: var(--jj-color-text);
     }
   }
 
   .lede {
-    max-width: 38rem;
-    margin: var(--jj-space-5) 0 0;
+    max-width: 36rem;
+    margin: var(--jj-space-8) 0 0;
     color: var(--jj-color-text-muted);
     font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
     line-height: var(--jj-leading-snug);
@@ -170,54 +239,331 @@ const more = studies.slice(4);
   .ctas {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
     gap: var(--jj-space-3);
-    margin-top: var(--jj-space-8);
+    margin-top: var(--jj-space-10);
   }
 
-  .social {
-    display: inline-flex;
-    gap: var(--jj-space-5);
-    margin-left: var(--jj-space-2);
+  .hero-visual {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: var(--jj-space-6);
 
-    a {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--jj-space-2);
-      min-height: 2.75rem;
+    @media (min-width: 64rem) {
+      justify-items: end;
+    }
+  }
+
+  // Spinning conic ring around the portrait.
+  .ring {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 11rem;
+    aspect-ratio: 1;
+    padding: 6px;
+    border-radius: 50%;
+    isolation: isolate;
+
+    @media (min-width: 40rem) {
+      width: 13.5rem;
+    }
+
+    @media (min-width: 64rem) {
+      width: 19rem;
+      margin-right: var(--jj-space-12);
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        var(--jj-color-accent),
+        transparent 30%,
+        var(--jj-color-glow-2) 55%,
+        transparent 75%,
+        var(--jj-color-accent)
+      );
+      animation: spin 12s linear infinite;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      z-index: -2;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, var(--jj-color-glow-1), transparent);
+    }
+  }
+
+  .avatar {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    border: 4px solid var(--jj-color-bg);
+    border-radius: 50%;
+    background: var(--jj-color-surface);
+    object-fit: cover;
+  }
+
+  .term {
+    display: none;
+    width: min(100%, 24rem);
+    background: color-mix(in srgb, var(--jj-color-surface) 85%, transparent);
+    border: 1px solid var(--jj-color-border-strong);
+    border-radius: var(--jj-radius-md);
+    box-shadow: var(--jj-shadow-md);
+    backdrop-filter: blur(8px);
+
+    @media (min-width: 40rem) {
+      display: block;
+    }
+
+    @media (min-width: 64rem) {
+      margin-top: calc(-1 * var(--jj-space-16));
+    }
+
+    pre {
+      margin: 0;
+      padding: var(--jj-space-4) var(--jj-space-5) var(--jj-space-5);
+      overflow-x: auto;
+      color: var(--jj-color-text);
+      font-size: 0.8125rem;
+      line-height: 1.7;
+    }
+
+    .p {
+      color: var(--jj-color-accent);
+    }
+
+    .o {
       color: var(--jj-color-text-muted);
-      font-size: var(--jj-text-sm);
-      text-decoration: none;
+    }
+  }
 
-      &:hover {
-        color: var(--jj-color-text);
+  .term-bar {
+    display: flex;
+    gap: 6px;
+    padding: var(--jj-space-3) var(--jj-space-4);
+    border-bottom: 1px solid var(--jj-color-border);
+
+    span {
+      width: 10px;
+      height: 10px;
+      background: var(--jj-color-border-strong);
+      border-radius: 50%;
+    }
+
+    span:first-child {
+      background: var(--jj-color-accent);
+    }
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.1em;
+    vertical-align: -0.2em;
+    background: var(--jj-color-accent);
+    animation: blink 1.1s steps(2, start) infinite;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: var(--jj-space-6);
+    left: 50%;
+    z-index: 1;
+    display: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--jj-color-border-strong);
+    border-radius: 50%;
+    color: var(--jj-color-text-muted);
+    transform: translateX(-50%);
+    animation: bob 2.4s var(--jj-ease) infinite;
+
+    &:hover {
+      color: var(--jj-color-accent);
+      border-color: var(--jj-color-accent);
+    }
+
+    @media (min-width: 64rem) and (min-height: 44rem) {
+      display: grid;
+    }
+  }
+
+  // ---------- ticker ----------
+  .ticker {
+    overflow: hidden;
+    padding-block: var(--jj-space-4);
+    background: var(--jj-color-surface);
+    border-bottom: 1px solid var(--jj-color-border);
+    mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+  }
+
+  .ticker-track {
+    display: flex;
+    gap: var(--jj-space-10);
+    width: max-content;
+    animation: marquee 60s linear infinite;
+
+    span {
+      color: var(--jj-color-text-muted);
+      font-family: var(--jj-font-display);
+      font-size: var(--jj-text-lg);
+      font-weight: var(--jj-weight-medium);
+      white-space: nowrap;
+
+      &::before {
+        content: "◆";
+        margin-right: var(--jj-space-10);
+        color: var(--jj-color-accent);
+        font-size: 0.6em;
+        vertical-align: 0.2em;
       }
     }
   }
 
-  .hero-stats {
-    margin-top: var(--jj-space-16);
+  // ---------- sections ----------
+  .impact {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--jj-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: 64rem) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--jj-space-5);
+    }
   }
 
-  .more {
-    margin: var(--jj-space-6) 0 0;
-    color: var(--jj-color-text-muted);
-    font-size: var(--jj-text-sm);
+  .head-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--jj-space-5);
   }
 
-  .split {
+  .all {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--jj-space-2);
+    min-height: 2.75rem;
+    font-weight: var(--jj-weight-medium);
+    text-decoration: none;
+  }
+
+  .work {
+    display: grid;
+    gap: var(--jj-space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: 48rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .exp {
+    display: grid;
+    gap: var(--jj-space-10);
+
+    @media (min-width: 64rem) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+      gap: var(--jj-space-16);
+      align-items: start;
+    }
+  }
+
+  .exp-head {
+    display: grid;
+    justify-items: start;
+    gap: var(--jj-space-6);
+
+    @media (min-width: 64rem) {
+      position: sticky;
+      top: var(--jj-space-24);
+    }
+  }
+
+  .site-card {
     display: grid;
     gap: var(--jj-space-6);
     align-items: end;
+    padding: var(--jj-space-8);
+    background:
+      radial-gradient(80% 120% at 0% 100%, var(--jj-color-accent-soft), transparent 60%), var(--jj-color-surface);
+    border: 1px solid var(--jj-color-border);
+    border-radius: var(--jj-radius-lg);
 
     @media (min-width: 64rem) {
       grid-template-columns: 1fr auto;
+      padding: var(--jj-space-12);
     }
+  }
+
+  .site-note {
+    padding-top: 0;
   }
 
   .split-actions {
     display: flex;
     flex-wrap: wrap;
     gap: var(--jj-space-3);
+  }
+
+  // ---------- motion ----------
+  @keyframes spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  @keyframes blink {
+    to {
+      visibility: hidden;
+    }
+  }
+
+  @keyframes bob {
+    50% {
+      transform: translate(-50%, 6px);
+    }
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ring::before,
+    .cursor,
+    .scroll-cue,
+    .ticker-track {
+      animation: none;
+    }
+
+    .ticker-track {
+      flex-wrap: wrap;
+      width: auto;
+      gap: var(--jj-space-4) var(--jj-space-10);
+      padding-inline: var(--jj-space-5);
+
+      .dup {
+        display: none;
+      }
+    }
   }
 </style>

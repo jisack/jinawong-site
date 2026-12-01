@@ -1,43 +1,54 @@
 // Design tokens. Every component reads these CSS variables — never hard-code
 // colors, spacing or type sizes in a component stylesheet.
 
+// Brand: deep navy ink + signal orange — the same language as the resume.
 @mixin light {
-  --jj-color-bg: #fafaf9;
+  --jj-color-bg: #f8fafc;
   --jj-color-surface: #ffffff;
-  --jj-color-surface-2: #f2f2ef;
-  --jj-color-border: #e3e3de;
-  --jj-color-border-strong: #c9c9c2;
-  --jj-color-text: #16161a;
-  --jj-color-text-muted: #55555e;
-  --jj-color-accent: #2f47d0;
-  --jj-color-accent-hover: #2639ad;
+  --jj-color-surface-2: #f1f5f9;
+  --jj-color-border: #e2e8f0;
+  --jj-color-border-strong: #cbd5e1;
+  --jj-color-text: #0f172a;
+  --jj-color-text-muted: #475569;
+  --jj-color-accent: #c2410c;
+  --jj-color-accent-hover: #9a3412;
   --jj-color-accent-contrast: #ffffff;
-  --jj-color-accent-soft: #eceffd;
-  --jj-color-accent-soft-text: #2433a0;
-  --jj-color-success: #17784a;
-  --jj-color-focus: #2f47d0;
-  --jj-shadow-sm: 0 1px 2px rgb(20 20 30 / 0.05);
-  --jj-shadow-md: 0 1px 2px rgb(20 20 30 / 0.04), 0 8px 24px -8px rgb(20 20 30 / 0.12);
+  --jj-color-accent-soft: #ffedd5;
+  --jj-color-accent-soft-text: #9a3412;
+  --jj-color-success: #15803d;
+  --jj-color-focus: #c2410c;
+  --jj-color-glow-1: rgb(249 115 22 / 0.18);
+  --jj-color-glow-2: rgb(99 102 241 / 0.14);
+  --jj-color-glow-3: rgb(20 184 166 / 0.1);
+  --jj-color-grid: rgb(15 23 42 / 0.06);
+  --jj-shadow-sm: 0 1px 2px rgb(15 23 42 / 0.05);
+  --jj-shadow-md: 0 1px 2px rgb(15 23 42 / 0.04), 0 12px 32px -12px rgb(15 23 42 / 0.18);
+  --jj-shadow-glow: 0 0 0 1px rgb(194 65 12 / 0.25), 0 18px 48px -18px rgb(194 65 12 / 0.35);
   color-scheme: light;
 }
 
 @mixin dark {
-  --jj-color-bg: #0c0d10;
-  --jj-color-surface: #131418;
-  --jj-color-surface-2: #1b1c21;
-  --jj-color-border: #26272d;
-  --jj-color-border-strong: #393a42;
-  --jj-color-text: #ededf0;
-  --jj-color-text-muted: #a3a3ad;
-  --jj-color-accent: #93a3ff;
-  --jj-color-accent-hover: #b3beff;
-  --jj-color-accent-contrast: #0c0d10;
-  --jj-color-accent-soft: #1b2044;
-  --jj-color-accent-soft-text: #c3cbff;
-  --jj-color-success: #4fcf8f;
-  --jj-color-focus: #93a3ff;
+  --jj-color-bg: #070b14;
+  --jj-color-surface: #0f172a;
+  --jj-color-surface-2: #16203a;
+  --jj-color-border: #1e293b;
+  --jj-color-border-strong: #334155;
+  --jj-color-text: #f1f5f9;
+  --jj-color-text-muted: #a3adbf;
+  --jj-color-accent: #fb923c;
+  --jj-color-accent-hover: #fdba74;
+  --jj-color-accent-contrast: #070b14;
+  --jj-color-accent-soft: #2b1a0c;
+  --jj-color-accent-soft-text: #fdba74;
+  --jj-color-success: #4ade80;
+  --jj-color-focus: #fb923c;
+  --jj-color-glow-1: rgb(249 115 22 / 0.32);
+  --jj-color-glow-2: rgb(99 102 241 / 0.28);
+  --jj-color-glow-3: rgb(20 184 166 / 0.16);
+  --jj-color-grid: rgb(148 163 184 / 0.08);
   --jj-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-  --jj-shadow-md: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -12px rgb(0 0 0 / 0.6);
+  --jj-shadow-md: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px -16px rgb(0 0 0 / 0.7);
+  --jj-shadow-glow: 0 0 0 1px rgb(251 146 60 / 0.35), 0 24px 64px -24px rgb(249 115 22 / 0.45);
   color-scheme: dark;
 }
 
@@ -45,6 +56,8 @@
   // Typography
   --jj-font-sans:
     ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  // Display face for headings and numbers (self-hosted, latin subset, swap).
+  --jj-font-display: "Space Grotesk", "Space Grotesk Fallback", var(--jj-font-sans);
   --jj-font-mono:
     ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", "Noto Sans Mono",
     monospace;
@@ -55,6 +68,8 @@
   --jj-text-xl: 1.375rem;
   --jj-text-2xl: clamp(1.625rem, 1.35rem + 1.2vw, 2.125rem);
   --jj-text-3xl: clamp(2.25rem, 1.6rem + 3vw, 3.5rem);
+  --jj-text-4xl: clamp(2.75rem, 1.6rem + 5vw, 5rem);
+  --jj-text-hero: clamp(3rem, 1.2rem + 8vw, 7.5rem);
   --jj-leading-tight: 1.15;
   --jj-leading-snug: 1.35;
   --jj-leading-body: 1.6;
@@ -86,21 +101,16 @@
   --jj-radius-pill: 999px;
   --jj-duration-fast: 120ms;
   --jj-duration-base: 200ms;
+  --jj-duration-slow: 700ms;
   --jj-ease: cubic-bezier(0.2, 0, 0, 1);
   --jj-focus-ring: 0 0 0 2px var(--jj-color-bg), 0 0 0 4px var(--jj-color-focus);
 
   // Layout
-  --jj-content-width: 72rem;
+  --jj-content-width: 76rem;
   --jj-prose-width: 42rem;
 
-  @include light;
-}
-
-// No-JS fallback: follow the OS until a theme is explicitly chosen.
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    @include dark;
-  }
+  // Dark-first: dark until the visitor explicitly picks light.
+  @include dark;
 }
 
 :root[data-theme="light"] {
@@ -111,9 +121,15 @@
   @include dark;
 }
 
+// Force the dark palette inside a block (e.g. the hero band) in either theme.
+.jj-on-dark {
+  @include dark;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --jj-duration-fast: 0ms;
     --jj-duration-base: 0ms;
+    --jj-duration-slow: 0ms;
   }
 }

@@ -14,7 +14,9 @@
   transition:
     background-color var(--jj-duration-fast) var(--jj-ease),
     border-color var(--jj-duration-fast) var(--jj-ease),
-    color var(--jj-duration-fast) var(--jj-ease);
+    box-shadow var(--jj-duration-base) var(--jj-ease),
+    color var(--jj-duration-fast) var(--jj-ease),
+    transform var(--jj-duration-base) var(--jj-ease);
 
   &:focus-visible {
     outline: none;
@@ -41,7 +43,7 @@
 }
 
 .lg {
-  min-height: 3rem;
+  min-height: 3.25rem;
   padding-inline: var(--jj-space-6);
   font-size: var(--jj-text-md);
 }
@@ -52,6 +54,8 @@
 
   &:hover:not(:disabled) {
     background: var(--jj-color-accent-hover);
+    box-shadow: var(--jj-shadow-glow);
+    transform: translateY(-1px);
   }
 }
 

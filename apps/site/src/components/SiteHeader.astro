@@ -76,10 +76,10 @@ const isCurrent = (href: string) => path === href || (href !== "/" && path.start
     place-items: center;
     width: 2rem;
     height: 2rem;
-    background: var(--jj-color-text);
+    background: var(--jj-color-accent);
     border-radius: var(--jj-radius-sm);
-    color: var(--jj-color-bg);
-    font-family: var(--jj-font-mono);
+    color: var(--jj-color-accent-contrast);
+    font-family: var(--jj-font-display);
     font-size: 0.75rem;
     font-weight: var(--jj-weight-bold);
     letter-spacing: 0;
@@ -123,6 +123,7 @@ const isCurrent = (href: string) => path === href || (href !== "/" && path.start
     &[aria-current="page"] {
       color: var(--jj-color-text);
       font-weight: var(--jj-weight-medium);
+      box-shadow: inset 0 -2px 0 var(--jj-color-accent);
     }
 
     @media (min-width: 48rem) {

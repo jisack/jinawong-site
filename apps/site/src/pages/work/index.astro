@@ -1,32 +1,59 @@
 ---
-import { Card, SectionHeading } from "@jj/ui";
+import PageHero from "../../components/PageHero.astro";
+import WorkCard from "../../components/WorkCard.astro";
 import Base from "../../layouts/Base.astro";
-import { caseStudyHref, getCaseStudies } from "../../lib/caseStudies";
+import { getCaseStudies } from "../../lib/caseStudies";
 
 const studies = await getCaseStudies();
 ---
 
 <Base title="Work" description="Case studies: the problem, what I built, the stack and the outcome.">
-  <section class="section container stack">
-    <SectionHeading
-      level={1}
-      eyebrow="Work"
-      title="Case studies"
-      description="Most of my work is private, so these describe the problem, the architecture and the results — no screenshots or internal code."
-    />
-    <ul class="grid">
-      {studies.map((s) => (
-        <Card
-          as="li"
-          headingLevel={2}
-          href={caseStudyHref(s)}
-          eyebrow={`${s.data.org} · ${s.data.period}`}
-          title={s.data.title}
-          tags={s.data.stack.slice(0, 4)}
-        >
-          <p>{s.data.summary}</p>
-        </Card>
+  <PageHero labelledby="work-title">
+    <p class="kicker">Work</p>
+    <h1 id="work-title">Case studies</h1>
+    <p class="lede">
+      Most of my work is private, so these describe the problem, the architecture and the results — no screenshots or
+      internal code.
+    </p>
+  </PageHero>
+  <section class="section container" aria-label="All case studies">
+    <ul class="work">
+      {studies.map((s, i) => (
+        <WorkCard study={s} index={i} featured={i === 0} headingLevel={2} />
       ))}
     </ul>
   </section>
 </Base>
+
+<style lang="scss">
+  h1 {
+    margin: var(--jj-space-5) 0 0;
+    font-size: var(--jj-text-4xl);
+    font-weight: var(--jj-weight-bold);
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+
+  .lede {
+    max-width: var(--jj-prose-width);
+    margin: var(--jj-space-6) 0 0;
+    color: var(--jj-color-text-muted);
+    font-size: var(--jj-text-lg);
+  }
+
+  .section {
+    padding-top: var(--jj-space-12);
+  }
+
+  .work {
+    display: grid;
+    gap: var(--jj-space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: 48rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -1,19 +1,27 @@
+// A stat tile with the resume's orange top bar.
 .stat {
+  position: relative;
   display: grid;
-  gap: var(--jj-space-1);
+  gap: var(--jj-space-2);
   align-content: start;
-  padding-top: var(--jj-space-3);
-  border-top: 1px solid var(--jj-color-border-strong);
+  height: 100%;
+  padding: var(--jj-space-5) var(--jj-space-5) var(--jj-space-6);
+  overflow: hidden;
+  background: var(--jj-color-surface);
+  border: 1px solid var(--jj-color-border);
+  border-top: 3px solid var(--jj-color-accent);
+  border-radius: var(--jj-radius-md);
 }
 
 .value {
   margin: 0;
   color: var(--jj-color-text);
-  font-size: var(--jj-text-2xl);
-  font-weight: var(--jj-weight-semibold);
+  font-family: var(--jj-font-display);
+  font-size: var(--jj-text-3xl);
+  font-weight: var(--jj-weight-bold);
   font-variant-numeric: tabular-nums;
-  letter-spacing: var(--jj-tracking-tight);
-  line-height: var(--jj-leading-tight);
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
 .label {

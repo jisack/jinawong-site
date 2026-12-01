@@ -29,9 +29,9 @@ const ogImage = new URL(SITE.ogImage, Astro.site);
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c0d10" media="(prefers-color-scheme: dark)" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#070b14" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={SITE.name} />
@@ -50,7 +50,11 @@ const ogImage = new URL(SITE.ogImage, Astro.site);
         const t = localStorage.getItem("jj-theme");
         if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
       } catch {
-        // storage blocked: fall back to the OS preference
+        // storage blocked: stay on the default (dark) theme
+      }
+      // Scroll reveal only with JS + motion allowed; otherwise content is simply visible.
+      if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("reveal-on");
       }
     </script>
   </head>
@@ -63,6 +67,23 @@ const ogImage = new URL(SITE.ogImage, Astro.site);
       <slot />
     </main>
     <SiteFooter />
+    <script>
+      // Reveal [data-reveal] blocks as they scroll into view. One observer, no library.
+      const root = document.documentElement;
+      if (root.classList.contains("reveal-on")) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add("is-in");
+              io.unobserve(entry.target);
+            }
+          },
+          { rootMargin: "0px 0px -8% 0px" },
+        );
+        document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+      }
+    </script>
   </body>
 </html>
 

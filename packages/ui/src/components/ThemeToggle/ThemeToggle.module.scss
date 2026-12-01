@@ -35,25 +35,15 @@
   }
 }
 
-// Show the icon of the theme you would switch *to*.
-.sun {
+// Show the icon of the theme you would switch *to*. Dark is the default.
+.moon {
   display: none;
 }
 
-:global(html[data-theme="dark"]) .sun {
+:global(html[data-theme="light"]) .moon {
   display: block;
 }
 
-:global(html[data-theme="dark"]) .moon {
+:global(html[data-theme="light"]) .sun {
   display: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  :global(html:not([data-theme])) .sun {
-    display: block;
-  }
-
-  :global(html:not([data-theme])) .moon {
-    display: none;
-  }
 }

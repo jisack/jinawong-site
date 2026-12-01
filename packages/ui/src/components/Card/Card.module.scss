@@ -18,9 +18,9 @@
 }
 
 .interactive:hover {
-  border-color: var(--jj-color-border-strong);
-  box-shadow: var(--jj-shadow-md);
-  transform: translateY(-1px);
+  border-color: var(--jj-color-accent);
+  box-shadow: var(--jj-shadow-glow);
+  transform: translateY(-3px);
 }
 
 .interactive:has(.link:focus-visible) {
@@ -39,8 +39,9 @@
 .title {
   margin: 0;
   color: var(--jj-color-text);
-  font-size: var(--jj-text-lg);
-  font-weight: var(--jj-weight-semibold);
+  font-family: var(--jj-font-display);
+  font-size: var(--jj-text-xl);
+  font-weight: var(--jj-weight-bold);
   letter-spacing: -0.01em;
   line-height: var(--jj-leading-snug);
 }

@@ -1,5 +1,27 @@
 @use "@jj/ui/tokens.scss";
 
+// Space Grotesk (SIL OFL 1.1), variable weight, latin subset — ~22 KB, preloaded in Base.astro.
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+// Metric-matched local fallback so the swap barely moves the layout.
+@font-face {
+  font-family: "Space Grotesk Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 106%;
+  ascent-override: 92%;
+  descent-override: 27%;
+  line-gap-override: 0%;
+}
+
 *,
 *::before,
 *::after {
@@ -62,6 +84,7 @@ h1,
 h2,
 h3,
 h4 {
+  font-family: var(--jj-font-display);
   text-wrap: balance;
 }
 
@@ -92,16 +115,16 @@ kbd {
   padding-block: var(--jj-space-16);
 
   @media (min-width: 48rem) {
-    padding-block: var(--jj-space-20);
-  }
-
-  & + & {
-    border-top: 1px solid var(--jj-color-border);
+    padding-block: var(--jj-space-24);
   }
 }
 
 .section--compact {
   padding-block: var(--jj-space-12);
+
+  & + & {
+    border-top: 1px solid var(--jj-color-border);
+  }
 
   @media (min-width: 48rem) {
     padding-block: var(--jj-space-16);
@@ -166,6 +189,44 @@ kbd {
 
 .muted {
   color: var(--jj-color-text-muted);
+}
+
+// ---------- scroll reveal ----------
+// `reveal-on` is set in <head> only when JS runs and motion is allowed, so
+// content is never hidden without JS or with prefers-reduced-motion.
+.reveal-on [data-reveal] {
+  transition:
+    opacity var(--jj-duration-slow) var(--jj-ease),
+    transform var(--jj-duration-slow) var(--jj-ease);
+  transition-delay: calc(var(--reveal-delay, 0) * 80ms);
+}
+
+.reveal-on [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translateY(1.5rem);
+}
+
+// Orange bar + uppercase label, as on the resume.
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jj-space-3);
+  margin: 0;
+  color: var(--jj-color-accent);
+  font-family: var(--jj-font-mono);
+  font-size: var(--jj-text-xs);
+  font-weight: var(--jj-weight-medium);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  &::before {
+    content: "";
+    flex: none;
+    width: var(--jj-space-6);
+    height: 3px;
+    background: var(--jj-color-accent);
+    border-radius: 2px;
+  }
 }
 
 .mono-label {

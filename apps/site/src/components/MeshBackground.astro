@@ -1,0 +1,120 @@
+---
+// Decorative animated mesh: soft colour fields + a fading grid. Pure CSS —
+// only `transform` animates (compositor-only), and it stops for reduced motion.
+interface Props {
+  /** "hero" is full strength; "band" is a quieter version for page headers. */
+  variant?: "hero" | "band";
+}
+const { variant = "hero" } = Astro.props;
+---
+
+<div class:list={["mesh", variant]} aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+  <span class="grid"></span>
+  <span class="beam"></span>
+</div>
+
+<style lang="scss">
+  .mesh {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: var(--jj-color-bg);
+  }
+
+  .blob {
+    position: absolute;
+    width: 70vmax;
+    height: 70vmax;
+    border-radius: 50%;
+  }
+
+  .b1 {
+    top: -35vmax;
+    right: -20vmax;
+    background: radial-gradient(closest-side, var(--jj-color-glow-1), transparent);
+    animation: drift-a 22s var(--jj-ease) infinite alternate;
+  }
+
+  .b2 {
+    bottom: -40vmax;
+    left: -25vmax;
+    background: radial-gradient(closest-side, var(--jj-color-glow-2), transparent);
+    animation: drift-b 28s var(--jj-ease) infinite alternate;
+  }
+
+  .b3 {
+    top: 10%;
+    left: 35%;
+    width: 45vmax;
+    height: 45vmax;
+    background: radial-gradient(closest-side, var(--jj-color-glow-3), transparent);
+    animation: drift-c 34s var(--jj-ease) infinite alternate;
+  }
+
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--jj-color-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--jj-color-grid) 1px, transparent 1px);
+    background-size: var(--jj-space-16) var(--jj-space-16);
+    mask-image: radial-gradient(ellipse 80% 70% at 60% 40%, black 30%, transparent 75%);
+  }
+
+  // A thin orange line along the bottom edge, like the resume header.
+  .beam {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--jj-color-accent) 30%,
+      var(--jj-color-accent) 70%,
+      transparent
+    );
+    opacity: 0.9;
+  }
+
+  .band {
+    .blob {
+      opacity: 0.7;
+    }
+
+    .b3 {
+      display: none;
+    }
+  }
+
+  @keyframes drift-a {
+    to {
+      transform: translate3d(-12vmax, 10vmax, 0) scale(1.15);
+    }
+  }
+
+  @keyframes drift-b {
+    to {
+      transform: translate3d(14vmax, -8vmax, 0) scale(1.1);
+    }
+  }
+
+  @keyframes drift-c {
+    to {
+      transform: translate3d(-10vmax, 12vmax, 0) scale(0.9);
+    }
+  }
+
+  // Drift only on larger screens: phones get the same mesh, static, to keep the main thread free.
+  @media (prefers-reduced-motion: reduce), (max-width: 63.99rem) {
+    .blob {
+      animation: none;
+    }
+  }
+</style>

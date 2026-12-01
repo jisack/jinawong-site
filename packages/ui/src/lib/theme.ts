@@ -8,7 +8,8 @@ export const THEME_STORAGE_KEY = "jj-theme";
 export function getTheme(): Theme {
   const explicit = document.documentElement.dataset.theme;
   if (explicit === "light" || explicit === "dark") return explicit;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  // Dark-first design: dark until the visitor explicitly picks light.
+  return "dark";
 }
 
 export function setTheme(theme: Theme): void {
