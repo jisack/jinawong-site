@@ -53,3 +53,6 @@ export function bindThemeToggles(root: ParentNode = document): void {
     attributeFilter: ["data-theme"],
   });
 }
+
+// Other framework-free helpers, exported here so pages need one import.
+export { bindLinkMenus } from "./linkMenu";

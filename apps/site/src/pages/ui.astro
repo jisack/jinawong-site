@@ -1,5 +1,5 @@
 ---
-import { Button, Card, MetricStat, SectionHeading, Tag, ThemeToggle, Timeline } from "@jj/ui";
+import { Button, Card, LinkMenu, MetricStat, SectionHeading, Tag, ThemeToggle, Timeline } from "@jj/ui";
 import Playground from "../components/islands/Playground";
 import Base from "../layouts/Base.astro";
 
@@ -166,6 +166,27 @@ const type = ["xs", "sm", "md", "lg", "xl", "2xl", "3xl"];
     />
     <div class="row">
       <ThemeToggle />
+    </div>
+  </section>
+
+  <section class="section section--compact container stack" aria-labelledby="linkmenu-title">
+    <SectionHeading
+      id="linkmenu-title"
+      level={2}
+      eyebrow="LinkMenu"
+      title="LinkMenu"
+      description="A dropdown of links on <details>. Opens with no JavaScript; a small helper adds Esc and click-outside closing."
+    />
+    <div class="row">
+      <LinkMenu
+        label="Docs"
+        variant="secondary"
+        menuLabel="Example links"
+        items={[
+          { href: "#button-title", label: "Button", note: "Section" },
+          { href: "#card-title", label: "Card", note: "Section" },
+        ]}
+      />
     </div>
   </section>
 

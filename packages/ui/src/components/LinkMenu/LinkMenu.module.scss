@@ -1,0 +1,107 @@
+.menu {
+  position: relative;
+  display: inline-block;
+}
+
+.trigger {
+  list-style: none;
+  user-select: none;
+
+  // Hide the native disclosure marker (Safari still uses the -webkit pseudo).
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::marker {
+    content: "";
+  }
+
+  .menu[open] > & {
+    background: var(--jj-color-surface-2);
+    color: var(--jj-color-accent);
+  }
+}
+
+.chevron {
+  flex: none;
+  margin-inline-start: calc(var(--jj-space-1) * -1);
+  transition: transform var(--jj-duration-fast) var(--jj-ease);
+
+  .menu[open] & {
+    transform: rotate(180deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + var(--jj-space-2));
+  inset-inline-start: 0;
+  display: grid;
+  gap: var(--jj-space-1);
+  min-width: 100%;
+  max-width: calc(100vw - var(--jj-space-8));
+  margin: 0;
+  padding: var(--jj-space-2);
+  list-style: none;
+  background: var(--jj-color-surface);
+  border: 1px solid var(--jj-color-border-strong);
+  border-radius: var(--jj-radius-lg);
+  box-shadow: var(--jj-shadow-md);
+
+  // Set by bindLinkMenus() when the panel would run off the right edge.
+  .menu[data-align="end"] > & {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--jj-space-2);
+  min-height: 2.75rem;
+  padding-inline: var(--jj-space-3);
+  border-radius: var(--jj-radius-md);
+  color: var(--jj-color-text);
+  font-size: var(--jj-text-sm);
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    background: var(--jj-color-surface-2);
+    color: var(--jj-color-accent);
+  }
+
+  &:focus-visible {
+    outline: none;
+    background: var(--jj-color-surface-2);
+    box-shadow: var(--jj-focus-ring);
+  }
+}
+
+.itemIcon {
+  display: inline-flex;
+  flex: none;
+  width: 1.125em;
+  height: 1.125em;
+  color: var(--jj-color-accent);
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.itemLabel {
+  font-weight: var(--jj-weight-medium);
+}
+
+.sep,
+.note {
+  color: var(--jj-color-text-muted);
+}

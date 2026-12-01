@@ -1,5 +1,5 @@
 ---
-import { Button, MetricStat, SectionHeading, Timeline } from "@jj/ui";
+import { Button, LinkMenu, MetricStat, SectionHeading, Timeline } from "@jj/ui";
 import { Picture } from "astro:assets";
 import photo from "../assets/jinawong-jino.jpg";
 import ContactCta from "../components/ContactCta.astro";
@@ -7,7 +7,7 @@ import Icon from "../components/Icon.astro";
 import MeshBackground from "../components/MeshBackground.astro";
 import StackGrid from "../components/StackGrid.astro";
 import WorkCard from "../components/WorkCard.astro";
-import { experience, headlineStats, profile, toolbox } from "../data/profile";
+import { experience, githubAccounts, headlineStats, profile, toolbox } from "../data/profile";
 import Base from "../layouts/Base.astro";
 import { getCaseStudies } from "../lib/caseStudies";
 import { SITE } from "../site.config";
@@ -48,16 +48,10 @@ const ticker = toolbox.flatMap((g) => g.items);
             <Icon name="mail" slot="leadingIcon" />
             Contact
           </Button>
-          <Button
-            href={profile.links.github}
-            variant="ghost"
-            size="lg"
-            rel="me noopener"
-            aria-label="GitHub profile (jisack)"
-          >
+          <LinkMenu label="GitHub" items={githubAccounts} size="lg" menuLabel="GitHub accounts">
             <Icon name="github" slot="leadingIcon" />
-            GitHub
-          </Button>
+            <Icon name="github" slot="itemIcon" />
+          </LinkMenu>
         </div>
       </div>
 
@@ -209,6 +203,11 @@ const ticker = toolbox.flatMap((g) => g.items);
   .hero-inner {
     position: relative;
     z-index: 1;
+
+    // An open GitHub menu must sit above the scroll cue.
+    &:has(details[open]) {
+      z-index: 2;
+    }
     display: grid;
     gap: var(--jj-space-12);
     align-items: center;

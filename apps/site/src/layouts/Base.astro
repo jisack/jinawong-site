@@ -69,6 +69,10 @@ const ogImage = new URL(SITE.ogImage, Astro.site);
     </main>
     <SiteFooter />
     <script>
+      import { bindLinkMenus } from "@jj/ui/theme";
+      bindLinkMenus();
+    </script>
+    <script>
       // Reveal [data-reveal] blocks as they scroll into view. One observer, no library.
       const root = document.documentElement;
       if (root.classList.contains("reveal-on")) {

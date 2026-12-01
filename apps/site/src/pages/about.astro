@@ -1,5 +1,5 @@
 ---
-import { Button, SectionHeading, Timeline } from "@jj/ui";
+import { Button, LinkMenu, SectionHeading, Timeline } from "@jj/ui";
 import { Picture } from "astro:assets";
 import photo from "../assets/jinawong-jino.jpg";
 import ContactCta from "../components/ContactCta.astro";
@@ -7,7 +7,7 @@ import ContactForm from "../components/ContactForm.astro";
 import Icon from "../components/Icon.astro";
 import PageHero from "../components/PageHero.astro";
 import StackGrid from "../components/StackGrid.astro";
-import { experience, practices, profile } from "../data/profile";
+import { experience, githubAccounts, practices, profile } from "../data/profile";
 import Base from "../layouts/Base.astro";
 import { SITE } from "../site.config";
 ---
@@ -57,10 +57,10 @@ import { SITE } from "../site.config";
             <Icon name="download" slot="leadingIcon" />
             Resume (PDF)
           </Button>
-          <Button href={profile.links.github} variant="ghost" rel="me noopener" aria-label="GitHub profile (jisack)">
+          <LinkMenu label="GitHub" items={githubAccounts} menuLabel="GitHub accounts">
             <Icon name="github" slot="leadingIcon" />
-            GitHub
-          </Button>
+            <Icon name="github" slot="itemIcon" />
+          </LinkMenu>
         </div>
       </div>
     </div>

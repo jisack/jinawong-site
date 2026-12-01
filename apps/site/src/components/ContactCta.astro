@@ -29,8 +29,13 @@ import { SITE } from "../site.config";
         </a>
       </li>
       <li>
-        <a href={profile.links.github} rel="me noopener" aria-label="GitHub profile (jisack)">
-          <Icon name="github" /> GitHub
+        <a href={profile.links.github} rel="me noopener">
+          <Icon name="github" /> GitHub @jisack
+        </a>
+      </li>
+      <li>
+        <a href={profile.links.githubAlt} rel="me noopener">
+          <Icon name="github" /> @0xTH0R (secondary)
         </a>
       </li>
     </ul>
@@ -89,7 +94,8 @@ import { SITE } from "../site.config";
 
   .links {
     display: flex;
-    gap: var(--jj-space-5);
+    flex-wrap: wrap;
+    gap: 0 var(--jj-space-5);
     margin: 0;
     padding: 0;
     list-style: none;

@@ -11,10 +11,17 @@ export const profile = {
   links: {
     linkedin: "https://www.linkedin.com/in/jinawong",
     github: "https://github.com/jisack",
+    githubAlt: "https://github.com/0xTH0R",
   },
   languages: "Thai (native) · English (professional)",
   education: "Bachelor’s Degree, Computer Information System, RMUTL (2012–2016)",
 } as const;
+
+/** GitHub accounts for the GitHub menu, main account first. */
+export const githubAccounts = [
+  { href: profile.links.github, label: "@jisack", note: "Main", rel: "me noopener" },
+  { href: profile.links.githubAlt, label: "@0xTH0R", note: "Secondary", rel: "me noopener" },
+];
 
 /** Impact strip on the home page. Every number is already on the resume or a case study. */
 export const headlineStats = [
