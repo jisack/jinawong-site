@@ -4,7 +4,7 @@ import { Picture } from "astro:assets";
 import photo from "../assets/jinawong-jino.jpg";
 import ContactForm from "../components/ContactForm.astro";
 import Icon from "../components/Icon.astro";
-import { experience, profile, toolbox } from "../data/profile";
+import { experience, practices, profile, toolbox } from "../data/profile";
 import Base from "../layouts/Base.astro";
 import { SITE } from "../site.config";
 ---
@@ -57,6 +57,23 @@ import { SITE } from "../site.config";
   <section class="section container stack" aria-labelledby="exp-title">
     <SectionHeading id="exp-title" eyebrow="Experience" title="Where I've worked" />
     <Timeline items={experience} />
+  </section>
+
+  <section class="section container stack" aria-labelledby="dev-title">
+    <SectionHeading
+      id="dev-title"
+      eyebrow="Development"
+      title="How I develop"
+      description="The habits behind the work — the same on a team codebase, a client project or my own servers."
+    />
+    <ul class="practices">
+      {practices.map((p) => (
+        <li>
+          <h3>{p.title}</h3>
+          <p>{p.body}</p>
+        </li>
+      ))}
+    </ul>
   </section>
 
   <section class="section container stack" aria-labelledby="tools-title">
@@ -113,6 +130,32 @@ import { SITE } from "../site.config";
     display: flex;
     flex-wrap: wrap;
     gap: var(--jj-space-3);
+  }
+
+  .practices {
+    display: grid;
+    gap: var(--jj-space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: 48rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    li {
+      padding-top: var(--jj-space-3);
+      border-top: 1px solid var(--jj-color-border);
+    }
+
+    h3 {
+      margin: 0;
+      font-size: var(--jj-text-lg);
+    }
+
+    p {
+      margin: var(--jj-space-2) 0 0;
+    }
   }
 
   .toolbox {

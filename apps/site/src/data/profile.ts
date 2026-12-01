@@ -73,8 +73,38 @@ export const experience: ExperienceEntry[] = [
 ];
 
 export const toolbox = [
-  { area: "Frontend", items: "React, TypeScript, Next.js, Vite, Electron, Tailwind" },
-  { area: "Backend", items: "Go, Node.js, NestJS, GraphQL, PostgreSQL, Stripe" },
-  { area: "Infra", items: "Docker, GitHub Actions, AWS, Cloudflare, Linux" },
-  { area: "AI", items: "Claude Code, MCP, multi-agent orchestration" },
+  { area: "Frontend", items: "React, TypeScript, Next.js, Vite, Electron, Astro, Tailwind" },
+  { area: "Backend", items: "Go, Node.js, NestJS, Express, GraphQL, PostgreSQL, MongoDB, Stripe" },
+  { area: "Earlier backend", items: "PHP, Laravel, MySQL (20Scoops, 2016–2022)" },
+  { area: "Infra", items: "Docker, GitHub Actions, AWS, Cloudflare Pages, Linux, pm2, systemd" },
+  { area: "AI", items: "Claude Code, MCP, multi-agent orchestration, LLM-powered product features" },
+  { area: "Testing", items: "Vitest, Testing Library, Playwright, Jest" },
+] as const;
+
+/** "How I develop" on /about. Every point maps to a case study or the resume. */
+export const practices = [
+  {
+    title: "AI-assisted, human-owned",
+    body: "I use Claude Code every day, with repo-level conventions and custom skills. I read every line before it merges, and I know where AI saves time and where it writes bloated or wrong code — so the gates catch it, not the users.",
+  },
+  {
+    title: "Tests on the flows that matter",
+    body: "Unit tests next to the code, Playwright for user flows, and CI that blocks the merge. At GetPod I added ~230 test files; on this site, every component has behavior and accessibility tests.",
+  },
+  {
+    title: "Money paths, done carefully",
+    body: "Stripe subscriptions and billing history at GetPod [ยืนยัน: tier downgrade, cancel and refund lifecycle]. In my content studio every paid AI job records its cost, and a crash never resubmits a job — so nothing is charged twice.",
+  },
+  {
+    title: "Gates, not heroics",
+    body: "26 GitHub Actions workflows at GetPod: checks, migration lint, Docker builds and per-environment deploys, with Claude Code reviewing PRs. Schemas reject bad content and bad data before it ships, so non-engineers can contribute safely.",
+  },
+  {
+    title: "Reviews and mentoring",
+    body: "As a senior at 20Scoops I owned architecture decisions and code reviews and mentored developers. I still review AI-generated and human code the same way: small diffs, clear reasons, tests attached.",
+  },
+  {
+    title: "Production I can operate",
+    body: "I run my own Linux server end to end: process supervision, resource limits for heavy jobs, log rotation, backups and security hardening. I write down what broke and what changed.",
+  },
 ] as const;
