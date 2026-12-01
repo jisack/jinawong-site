@@ -10,7 +10,7 @@ export const profile = {
   email: "jinawong.jino@gmail.com",
   links: {
     linkedin: "https://www.linkedin.com/in/jinawong",
-    github: "https://github.com/0xTH0R",
+    github: "https://github.com/jisack",
   },
   languages: "Thai (native) · English (professional)",
   education: "Bachelor’s Degree, Computer Information System, RMUTL (2012–2016)",
