@@ -23,14 +23,28 @@ export const githubAccounts = [
   { href: profile.links.githubAlt, label: "@0xTH0R", note: "Secondary", rel: "me noopener" },
 ];
 
-/** Impact strip on the home page. Every number is already on the resume or a case study. */
-export const headlineStats = [
-  { value: "10+", label: "years shipping web products" },
-  { value: "Top 3", label: "GetPod contributor, ~25% of ~9.5k commits" },
-  { value: "57%", label: "of desktop-app commits (main contributor)" },
-  { value: "26", label: "GitHub Actions workflows built and maintained" },
-  { value: "~230", label: "test files added at GetPod" },
-  { value: "8+", label: "agents in my self-hosted AI fleet" },
+/** "Core strengths" on the home page. Mirrors resume B; every claim is on the resume. */
+export const coreStrengths = [
+  {
+    title: "Backend & APIs",
+    body: "Go APIs, NestJS + GraphQL in Nx monorepos, Node (Hapi, Express) and Laravel on PostgreSQL, MySQL, MongoDB and Redis.",
+    tags: ["Go", "NestJS + GraphQL", "Nx", "Hapi / Express", "Laravel"],
+  },
+  {
+    title: "Payments",
+    body: "Stripe Connect payouts and application fees, PayPal, Braintree, refunds via AWS SQS and webhooks in production; Stripe billing at GetPod.",
+    tags: ["Stripe Connect", "PayPal", "Braintree", "AWS SQS", "Webhooks"],
+  },
+  {
+    title: "CI/CD, testing & monitoring",
+    body: "26 GitHub Actions workflows and ~230 test files at GetPod; Jest, Mocha, Cypress and PHPUnit; Prometheus/Grafana and Sentry.",
+    tags: ["GitHub Actions", "Jest", "Cypress", "Prometheus / Grafana", "Sentry"],
+  },
+  {
+    title: "AI-assisted engineering",
+    body: "Claude Code daily, directed and reviewed: CLAUDE.md, custom test and PR-review skills. I run my own Linux server for 8+ agents.",
+    tags: ["Claude Code", "MCP", "AI agents", "Linux"],
+  },
 ] as const;
 
 export interface ExperienceEntry {
@@ -66,9 +80,7 @@ export const experience: ExperienceEntry[] = [
     period: "Dec 2021 – May 2022",
     title: "Full-stack Developer",
     org: "nuvo",
-    points: [
-      "Developed and maintained full-stack web applications across frontend and backend in a fast-paced product team.",
-    ],
+    points: ["Built and maintained full-stack web apps, frontend and backend, in a fast-paced product team."],
   },
   {
     period: "Mar 2016 – May 2022",
@@ -77,21 +89,46 @@ export const experience: ExperienceEntry[] = [
     orgNote: "Chiang Mai — product-engineering arm of Hamburg-based 20Scoops Venture Capital",
     points: [
       "Built web products for German startups in the venture portfolio, collaborating remotely in English with German founders and product owners.",
-      "Handled architecture decisions and code reviews, and mentored developers.",
+      "Handled architecture decisions and code reviews, mentored developers, and wrote the team's Hapi boilerplate generator.",
+      "Payment platform (2019–21), top contributor: Stripe Connect payouts and fees, PayPal, Braintree, an SQS refund queue, QR payments and webhooks on Hapi, PostgreSQL and Redis; Jest/Mocha, Prometheus/Grafana.",
+      "Document SaaS (2021–22), backend lead with 1,100+ commits: Nx, NestJS + GraphQL + MongoDB, AWS S3, React/Angular uploader SDKs, Cypress + Jest.",
+      "Insurance-broker suite (2017–22), lead contributor: Express + MongoDB services, Vue + Vuex apps and a shared Vue component library, socket.io.",
+      "Events platform (2017–18): Laravel + Vue + MySQL apps, ~800 commits, PHPUnit tests.",
     ],
   },
 ];
 
 export const toolbox = [
-  { area: "Frontend", items: ["React", "TypeScript", "Next.js", "Vite", "Electron", "Astro", "Tailwind"] },
   {
     area: "Backend",
-    items: ["Go", "Node.js", "NestJS", "Express", "GraphQL", "PostgreSQL", "MongoDB", "Stripe"],
+    items: ["Go", "Node.js", "NestJS", "GraphQL", "Hapi", "Express", "PHP", "Laravel", "REST / OpenAPI", "Python"],
   },
-  { area: "Infra", items: ["Docker", "GitHub Actions", "AWS", "Cloudflare Pages", "Linux", "pm2", "systemd"] },
+  {
+    area: "Frontend",
+    items: ["React", "TypeScript", "Next.js", "Vite", "Vue + Vuex", "Angular", "Electron", "Astro", "Tailwind"],
+  },
+  { area: "Payments", items: ["Stripe", "Stripe Connect", "PayPal", "Braintree", "Webhooks", "AWS SQS refunds"] },
+  { area: "Data", items: ["PostgreSQL", "MySQL", "MongoDB", "Redis"] },
+  {
+    area: "Infra & DevOps",
+    items: [
+      "Docker",
+      "GitHub Actions",
+      "AWS (S3, SQS, ECR)",
+      "Cloudflare Pages",
+      "Nx",
+      "Turborepo",
+      "Linux",
+      "pm2",
+      "systemd",
+    ],
+  },
+  { area: "Monitoring", items: ["Prometheus", "Grafana", "Sentry"] },
+  {
+    area: "Testing",
+    items: ["Jest", "Mocha", "Cypress", "PHPUnit", "Vitest", "Testing Library", "Playwright"],
+  },
   { area: "AI", items: ["Claude Code", "MCP", "Multi-agent orchestration", "LLM-powered product features"] },
-  { area: "Testing", items: ["Vitest", "Testing Library", "Playwright", "Jest"] },
-  { area: "Earlier backend", items: ["PHP", "Laravel", "MySQL"], note: "20Scoops, 2016–2022" },
 ] as const satisfies readonly { area: string; items: readonly string[]; note?: string }[];
 
 /** "How I develop" on /about. Every point maps to a case study or the resume. */
@@ -102,11 +139,11 @@ export const practices = [
   },
   {
     title: "Tests on the flows that matter",
-    body: "Unit tests next to the code, Playwright for user flows, and CI that blocks the merge. At GetPod I added ~230 test files; on this site, every component has behavior and accessibility tests.",
+    body: "Unit tests next to the code, Playwright or Cypress for user flows, and CI that blocks the merge. I've shipped with Jest, Mocha, PHPUnit and Vitest. At GetPod I added ~230 test files; on this site, every component has behavior and accessibility tests.",
   },
   {
     title: "Money paths, done carefully",
-    body: "Stripe subscriptions at GetPod: billing history, tier downgrades, cancellations and refunds. In my content studio every paid AI job records its cost, and a crash never resubmits a job — so nothing is charged twice.",
+    body: "Stripe subscriptions at GetPod: billing history, tier downgrades, cancellations and refunds. Before that, at 20Scoops: Stripe Connect payouts and fees, PayPal, Braintree, refunds through an AWS SQS queue, and webhooks. In my content studio every paid AI job records its cost, and a crash never resubmits a job — so nothing is charged twice.",
   },
   {
     title: "Gates, not heroics",
@@ -118,6 +155,6 @@ export const practices = [
   },
   {
     title: "Production I can operate",
-    body: "I run my own Linux server end to end: process supervision, resource limits for heavy jobs, log rotation, backups and security hardening. I write down what broke and what changed.",
+    body: "I run my own Linux server end to end: process supervision, resource limits for heavy jobs, log rotation, backups and security hardening. I write down what broke and what changed. Services I built at 20Scoops shipped with Prometheus/Grafana and Sentry.",
   },
 ] as const;

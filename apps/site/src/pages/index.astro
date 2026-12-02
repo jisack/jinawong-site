@@ -1,5 +1,5 @@
 ---
-import { Button, LinkMenu, MetricStat, SectionHeading, Timeline } from "@jj/ui";
+import { Button, LinkMenu, SectionHeading, Timeline } from "@jj/ui";
 import { Picture } from "astro:assets";
 import photo from "../assets/jinawong-jino.jpg";
 import ContactCta from "../components/ContactCta.astro";
@@ -7,7 +7,7 @@ import Icon from "../components/Icon.astro";
 import MeshBackground from "../components/MeshBackground.astro";
 import StackGrid from "../components/StackGrid.astro";
 import WorkCard from "../components/WorkCard.astro";
-import { experience, githubAccounts, headlineStats, profile, toolbox } from "../data/profile";
+import { coreStrengths, experience, githubAccounts, profile, toolbox } from "../data/profile";
 import Base from "../layouts/Base.astro";
 import { getCaseStudies } from "../lib/caseStudies";
 import { SITE } from "../site.config";
@@ -86,8 +86,8 @@ const ticker = toolbox.flatMap((g) => g.items);
         </div>
       </div>
     </div>
-    <a class="scroll-cue" href="#impact">
-      <span class="visually-hidden">Skip to impact</span>
+    <a class="scroll-cue" href="#strengths">
+      <span class="visually-hidden">Skip to core strengths</span>
       <Icon name="arrow-down" size={20} />
     </a>
   </section>
@@ -103,20 +103,29 @@ const ticker = toolbox.flatMap((g) => g.items);
     </div>
   </div>
 
-  <section id="impact" class="section container stack" aria-labelledby="impact-title">
+  <section id="strengths" class="section container stack" aria-labelledby="strengths-title">
     <SectionHeading
-      id="impact-title"
-      eyebrow="Impact"
-      title="Numbers from real work"
-      description="From the GetPod monorepo, its desktop app and CI, and the AI platform I run."
+      id="strengths-title"
+      eyebrow="Core strengths"
+      title="What I bring to a team"
+      description="Backend, payments, delivery and AI-assisted engineering — from a cloud dev platform and six years of startup products."
     />
-    <ul class="impact">
-      {headlineStats.map((s, i) => (
-        <li data-reveal style={`--reveal-delay: ${i % 3}`}>
-          <MetricStat value={s.value} label={s.label} />
+    <ol class="strengths">
+      {coreStrengths.map((c, i) => (
+        <li data-reveal style={`--reveal-delay: ${i % 2}`}>
+          <span class="n" aria-hidden="true">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <h3>{c.title}</h3>
+          <p>{c.body}</p>
+          <ul class="tags" aria-label={`${c.title} tools`}>
+            {c.tags.map((t) => (
+              <li>{t}</li>
+            ))}
+          </ul>
         </li>
       ))}
-    </ul>
+    </ol>
   </section>
 
   <section id="work" class="section container stack" aria-labelledby="work-title">
@@ -440,17 +449,87 @@ const ticker = toolbox.flatMap((g) => g.items);
   }
 
   // ---------- sections ----------
-  .impact {
+  .strengths {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--jj-space-4);
     margin: 0;
     padding: 0;
     list-style: none;
 
-    @media (min-width: 64rem) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    @media (min-width: 48rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--jj-space-5);
+    }
+
+    > li {
+      position: relative;
+      display: grid;
+      align-content: start;
+      gap: var(--jj-space-3);
+      padding: var(--jj-space-6);
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(90% 70% at 100% 0%, var(--jj-color-accent-soft), transparent 65%), var(--jj-color-surface);
+      border: 1px solid var(--jj-color-border);
+      border-radius: var(--jj-radius-lg);
+      transition:
+        border-color var(--jj-duration-base) var(--jj-ease),
+        transform var(--jj-duration-base) var(--jj-ease);
+
+      @media (min-width: 64rem) {
+        padding: var(--jj-space-8);
+      }
+
+      // Accent bar along the top edge.
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 3px;
+        background: linear-gradient(90deg, var(--jj-color-accent), var(--jj-color-glow-2), transparent);
+      }
+
+      &:hover {
+        border-color: var(--jj-color-accent);
+      }
+    }
+
+    .n {
+      color: var(--jj-color-accent);
+      font-family: var(--jj-font-display);
+      font-size: var(--jj-text-3xl);
+      font-weight: var(--jj-weight-bold);
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: var(--jj-text-xl);
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0;
+      color: var(--jj-color-text-muted);
+    }
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--jj-space-2);
+    margin: var(--jj-space-2) 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      padding: var(--jj-space-1) var(--jj-space-3);
+      background: var(--jj-color-surface-2);
+      border: 1px solid var(--jj-color-border);
+      border-radius: var(--jj-radius-sm);
+      font-size: var(--jj-text-xs);
     }
   }
 
