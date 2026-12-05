@@ -1,6 +1,6 @@
 ---
 title: Multi-agent AI platform
-summary: My self-hosted fleet of 8+ specialized agents on Telegram, with background workers, MCP servers, a content studio and a video pipeline.
+summary: My self-hosted multi-agent AI platform — specialized agents on Telegram, with background workers, MCP servers, a content studio and a video pipeline.
 org: Independent
 role: Builder & operator
 period: Jan 2026 – Present
@@ -21,18 +21,11 @@ problem: >-
   that share real tools: a content studio, a video pipeline and publishing. All of it on one self-hosted
   Linux server that has to stay up while heavy renders run.
 outcome:
-  - 8+ specialized agents running day to day on a self-hosted gateway.
-  - A content studio with 60+ MCP tools that agents use to plan, generate and publish short videos.
+  - Specialized agents running day to day on a self-hosted gateway.
+  - A content studio with its own MCP server that agents use to plan, generate and publish short videos.
   - A shared ffmpeg + Remotion toolkit with Thai captions, run one render at a time behind a memory guard.
   - A hardened server — key-only SSH, default-deny firewall, databases bound to localhost with auth.
-  - Contributor to claude-gateway — 53 commits on computer use, MCP and orchestration.
-metrics:
-  - value: 8+
-    label: specialized agents
-  - value: 60+
-    label: MCP tools in the content studio
-  - value: "53"
-    label: commits to claude-gateway
+  - Contributor to claude-gateway — computer use, MCP and orchestration.
 ---
 
 ## What I built
@@ -49,7 +42,7 @@ A web app where people and agents plan, generate and track short-form videos acr
 
 - **React + Vite** front end with TanStack Query; **Express + MongoDB** back end; installable as a PWA.
 - **Background job workers** for video, image, voice, music and sound effects. Each job records its provider, credential and cost, and a job still running at boot is marked failed — never resubmitted — so a crash can't charge twice.
-- **Agent API + MCP server.** A key-authenticated machine API, wrapped as an MCP server with 60+ tools, so agents create projects, generate scenes and manage characters the same way a person does in the UI.
+- **Agent API + MCP server.** A key-authenticated machine API, wrapped as an MCP server, so agents create projects, generate scenes and manage characters the same way a person does in the UI.
 - **Facebook sync and dashboard** — published posts link back to their projects, with views and watch time from the Graph API.
 
 ## Video toolkit

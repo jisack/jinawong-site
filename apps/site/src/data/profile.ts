@@ -37,12 +37,12 @@ export const coreStrengths = [
   },
   {
     title: "CI/CD, testing & monitoring",
-    body: "26 GitHub Actions workflows and ~230 test files at GetPod; Jest, Mocha, Cypress and PHPUnit; Prometheus/Grafana and Sentry.",
+    body: "Built and maintained the CI/CD pipeline on GitHub Actions and drove test coverage at GetPod; Jest, Mocha, Cypress and PHPUnit; Prometheus/Grafana and Sentry.",
     tags: ["GitHub Actions", "Jest", "Cypress", "Prometheus / Grafana", "Sentry"],
   },
   {
     title: "AI-assisted engineering",
-    body: "Claude Code daily, directed and reviewed: CLAUDE.md, custom test and PR-review skills. I run my own Linux server for 8+ agents.",
+    body: "Claude Code daily, directed and reviewed: CLAUDE.md, custom test and PR-review skills. I run my own multi-agent AI platform on Linux.",
     tags: ["Claude Code", "MCP", "AI agents", "Linux"],
   },
 ] as const;
@@ -61,6 +61,7 @@ export const experience: ExperienceEntry[] = [
     period: "Jun 2022 – Present",
     title: "Senior Full-Stack Engineer",
     org: "Crown Labs",
+    orgNote: "Foundation Labs Co., Ltd., Thailand",
     current: true,
     points: [
       "GetPod platform and desktop app across a TypeScript + Go monorepo.",
@@ -91,9 +92,9 @@ export const experience: ExperienceEntry[] = [
       "Built web products for German startups in the venture portfolio, collaborating remotely in English with German founders and product owners.",
       "Handled architecture decisions and code reviews, mentored developers, and wrote the team's Hapi boilerplate generator.",
       "Payment platform (2019–21), top contributor: Stripe Connect payouts and fees, PayPal, Braintree, an SQS refund queue, QR payments and webhooks on Hapi, PostgreSQL and Redis; Jest/Mocha, Prometheus/Grafana.",
-      "Document SaaS (2021–22), backend lead with 1,100+ commits: Nx, NestJS + GraphQL + MongoDB, AWS S3, React/Angular uploader SDKs, Cypress + Jest.",
+      "Document SaaS (2021–22), backend lead: Nx, NestJS + GraphQL + MongoDB, AWS S3, React/Angular uploader SDKs, Cypress + Jest.",
       "Insurance-broker suite (2017–22), lead contributor: Express + MongoDB services, Vue + Vuex apps and a shared Vue component library, socket.io.",
-      "Events platform (2017–18): Laravel + Vue + MySQL apps, ~800 commits, PHPUnit tests.",
+      "Events platform (2017–18): Laravel + Vue + MySQL apps with PHPUnit tests.",
     ],
   },
 ];
@@ -139,7 +140,7 @@ export const practices = [
   },
   {
     title: "Tests on the flows that matter",
-    body: "Unit tests next to the code, Playwright or Cypress for user flows, and CI that blocks the merge. I've shipped with Jest, Mocha, PHPUnit and Vitest. At GetPod I added ~230 test files; on this site, every component has behavior and accessibility tests.",
+    body: "Unit tests next to the code, Playwright or Cypress for user flows, and CI that blocks the merge. I've shipped with Jest, Mocha, PHPUnit and Vitest. At GetPod I drove test coverage across the monorepo; on this site, every component has behavior and accessibility tests.",
   },
   {
     title: "Money paths, done carefully",
@@ -147,7 +148,7 @@ export const practices = [
   },
   {
     title: "Gates, not heroics",
-    body: "26 GitHub Actions workflows at GetPod: checks, migration lint, Docker builds and per-environment deploys, with Claude Code reviewing PRs. Schemas reject bad content and bad data before it ships, so non-engineers can contribute safely.",
+    body: "At GetPod I built and maintain the CI/CD pipeline on GitHub Actions: checks, migration lint, Docker builds and per-environment deploys, with Claude Code reviewing PRs. Schemas reject bad content and bad data before it ships, so non-engineers can contribute safely.",
   },
   {
     title: "Reviews and mentoring",

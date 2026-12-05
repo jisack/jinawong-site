@@ -3,14 +3,14 @@ import { MetricStat } from "./MetricStat";
 
 describe("MetricStat", () => {
   it("renders value, label and hint", () => {
-    render(<MetricStat value="26" label="GitHub Actions workflows" hint="CI/CD" />);
-    expect(screen.getByText("26")).toBeInTheDocument();
-    expect(screen.getByText("GitHub Actions workflows")).toBeInTheDocument();
-    expect(screen.getByText("CI/CD")).toBeInTheDocument();
+    render(<MetricStat value="10+" label="years shipping web products" hint="Since 2016" />);
+    expect(screen.getByText("10+")).toBeInTheDocument();
+    expect(screen.getByText("years shipping web products")).toBeInTheDocument();
+    expect(screen.getByText("Since 2016")).toBeInTheDocument();
   });
 
   it("omits the hint when not provided", () => {
-    const { container } = render(<MetricStat value="57%" label="of commits" />);
+    const { container } = render(<MetricStat value="Top 3" label="contributor" />);
     expect(container.querySelectorAll("p")).toHaveLength(2);
   });
 });

@@ -1,7 +1,7 @@
 ---
 title: Electron desktop client
 summary: The GetPod desktop app. Security-first by design, because it lets AI agents use your computer.
-org: Crown Labs
+org: Crown Labs (Foundation Labs)
 role: Main contributor
 period: "2026"
 order: 2
@@ -16,12 +16,12 @@ problem: >-
   make that capability useful while keeping the renderer untrusted, every privileged action explicit and
   every agent action reviewable after the fact.
 outcome:
-  - Main contributor, 57% of the app's commits.
+  - Main contributor to the desktop app.
   - Renderer runs sandboxed; it can only call a small, scoped IPC API.
   - Agent computer use is consent-gated and written to an audit trail.
 metrics:
-  - value: 57%
-    label: of commits
+  - value: Main
+    label: contributor to the desktop app
 ---
 
 ## What I built
