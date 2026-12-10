@@ -39,9 +39,11 @@ const shot = {
       <a href={p.href}>{p.name}</a>
     </h3>
     <p class="tagline">{p.tagline}</p>
-    <p class="role">
-      <span class="k">Role</span> {p.role}
-    </p>
+    {p.role && (
+      <p class="role">
+        <span class="k">Role</span> {p.role}
+      </p>
+    )}
     <ul class="stack" aria-label={`${p.name} stack`}>
       {p.stack.map((t) => (
         <li>{t}</li>

@@ -21,7 +21,8 @@ export interface Project {
   /** One line: what it is. */
   tagline: string;
   org: string;
-  role: string;
+  /** Optional: omitted when there is no confirmed title (the row is hidden). */
+  role?: string;
   years: string;
   stack: string[];
   /** Where the card goes: a case study (or a section of one). */
@@ -56,9 +57,8 @@ export const projects: Project[] = [
     name: "Content Studio",
     tagline: "An AI content and voice studio where people and agents plan, generate and track short videos.",
     org: "Independent",
-    role: "Builder",
     years: "2026",
-    stack: ["React + Vite", "Express", "MongoDB", "ElevenLabs", "Gemini", "MCP"],
+    stack: ["React + Vite", "Express", "MongoDB", "ElevenLabs", "MCP"],
     href: "/work/multi-agent-ai-platform/#content-studio",
     cta: "Read case study",
     visibility: "private",
