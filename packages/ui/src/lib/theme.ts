@@ -56,3 +56,4 @@ export function bindThemeToggles(root: ParentNode = document): void {
 
 // Other framework-free helpers, exported here so pages need one import.
 export { bindLinkMenus } from "./linkMenu";
+export { MARQUEE_STORAGE_KEY, bindMarqueeToggles, isMarqueePaused, setMarqueePaused } from "./marquee";

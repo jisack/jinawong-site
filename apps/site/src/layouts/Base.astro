@@ -50,9 +50,13 @@ const ogImage = new URL(SITE.ogImage, Astro.site);
         const t = localStorage.getItem("jj-theme");
         if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
         if (t === "light") document.querySelector('meta[name="theme-color"]').setAttribute("content", "#f8fafc");
+        // Marquee Pause/Play choice (key matches MARQUEE_STORAGE_KEY in @jj/ui).
+        if (localStorage.getItem("jj-marquee") === "paused") document.documentElement.dataset.marquee = "paused";
       } catch {
-        // storage blocked: stay on the default (dark) theme
+        // storage blocked: stay on the default (dark) theme, marquee playing
       }
+      // JS available: enhanced widgets (e.g. the marquee) can switch on before first paint.
+      document.documentElement.classList.add("js");
       // Scroll reveal only with JS + motion allowed; otherwise content is simply visible.
       if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
         document.documentElement.classList.add("reveal-on");

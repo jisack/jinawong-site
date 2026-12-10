@@ -95,15 +95,36 @@ const ticker = toolbox.flatMap((g) => g.items);
     </a>
   </section>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      {ticker.map((t) => (
-        <span>{t}</span>
-      ))}
-      {ticker.map((t) => (
-        <span class="dup">{t}</span>
-      ))}
+  <div class="ticker">
+    <div class="ticker-viewport">
+      <div class="ticker-track">
+        <ul class="ticker-list" aria-label="Tech stack">
+          {ticker.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+        <ul class="ticker-list dup" aria-hidden="true">
+          {ticker.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+      </div>
     </div>
+    <button
+      class="ticker-toggle"
+      type="button"
+      data-marquee-toggle
+      aria-pressed="false"
+      aria-label="Pause tech stack scroll"
+      title="Pause / play"
+    >
+      <span class="icon-pause">
+        <Icon name="pause" size={16} />
+      </span>
+      <span class="icon-play">
+        <Icon name="play" size={16} />
+      </span>
+    </button>
   </div>
 
   <section id="strengths" class="section container stack" aria-labelledby="strengths-title">
@@ -211,6 +232,10 @@ const ticker = toolbox.flatMap((g) => g.items);
   </section>
 
   <ContactCta />
+  <script>
+    import { bindMarqueeToggles } from "@jj/ui/theme";
+    bindMarqueeToggles();
+  </script>
 </Base>
 
 <style lang="scss">
@@ -432,21 +457,35 @@ const ticker = toolbox.flatMap((g) => g.items);
   }
 
   // ---------- ticker ----------
+  // No JS: a static, wrapped list (nothing moves, nothing is hidden).
+  // With JS (html.js, set before first paint): one line that scrolls on every device —
+  // slower under prefers-reduced-motion — with a Pause/Play button (WCAG 2.2.2).
   .ticker {
-    overflow: hidden;
-    padding-block: var(--jj-space-4);
+    --ticker-gap: var(--jj-space-10);
+
+    display: flex;
+    align-items: center;
+    gap: var(--jj-space-3);
+    padding: var(--jj-space-4) var(--jj-space-5);
     background: var(--jj-color-surface);
     border-bottom: 1px solid var(--jj-color-border);
-    mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
   }
 
-  .ticker-track {
-    display: flex;
-    gap: var(--jj-space-10);
-    width: max-content;
-    animation: marquee 60s linear infinite;
+  .ticker-viewport {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+  }
 
-    span {
+  .ticker-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--jj-space-4) var(--ticker-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
       color: var(--jj-color-text-muted);
       font-family: var(--jj-font-display);
       font-size: var(--jj-text-lg);
@@ -454,11 +493,114 @@ const ticker = toolbox.flatMap((g) => g.items);
       white-space: nowrap;
 
       &::before {
-        content: "◆";
-        margin-right: var(--jj-space-10);
+        content: "◆" / "";
+        margin-right: var(--ticker-gap);
         color: var(--jj-color-accent);
         font-size: 0.6em;
         vertical-align: 0.2em;
+      }
+    }
+
+    &.dup {
+      display: none;
+    }
+  }
+
+  .ticker-toggle {
+    display: none;
+    flex: none;
+    place-items: center;
+    width: var(--jj-space-8);
+    height: var(--jj-space-8);
+    padding: 0;
+    background: var(--jj-color-bg);
+    border: 1px solid var(--jj-color-border-strong);
+    border-radius: var(--jj-radius-pill);
+    color: var(--jj-color-text-muted);
+    cursor: pointer;
+    transition:
+      color var(--jj-duration-fast) var(--jj-ease),
+      border-color var(--jj-duration-fast) var(--jj-ease);
+
+    &:hover {
+      color: var(--jj-color-accent);
+      border-color: var(--jj-color-accent);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--jj-focus-ring);
+    }
+
+    > span {
+      display: grid;
+    }
+
+    .icon-play {
+      display: none;
+    }
+  }
+
+  :global(html.js) {
+    .ticker {
+      padding-right: var(--jj-space-4);
+    }
+
+    .ticker-viewport {
+      mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 80s linear infinite;
+    }
+
+    .ticker-list {
+      flex-wrap: nowrap;
+      // Trailing gap on each copy keeps the -50% loop seamless.
+      padding-right: var(--ticker-gap);
+
+      &.dup {
+        display: flex;
+      }
+    }
+
+    .ticker-toggle {
+      display: grid;
+    }
+
+    .ticker-viewport:hover .ticker-track,
+    .ticker-viewport:focus-within .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track {
+        animation-duration: 200s;
+      }
+    }
+  }
+
+  // Paused by the button: stop, drop the edge fade so no word sits under it.
+  :global(html.js[data-marquee="paused"]) {
+    .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-viewport {
+      mask-image: none;
+    }
+
+    .ticker-toggle {
+      color: var(--jj-color-accent);
+
+      .icon-pause {
+        display: none;
+      }
+
+      .icon-play {
+        display: grid;
       }
     }
   }
@@ -685,20 +827,8 @@ const ticker = toolbox.flatMap((g) => g.items);
   @media (prefers-reduced-motion: reduce) {
     .ring::before,
     .cursor,
-    .scroll-cue,
-    .ticker-track {
+    .scroll-cue {
       animation: none;
-    }
-
-    .ticker-track {
-      flex-wrap: wrap;
-      width: auto;
-      gap: var(--jj-space-4) var(--jj-space-10);
-      padding-inline: var(--jj-space-5);
-
-      .dup {
-        display: none;
-      }
     }
   }
 </style>
