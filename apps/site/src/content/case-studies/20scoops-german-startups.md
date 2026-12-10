@@ -31,6 +31,14 @@ metrics:
 - **Remote collaboration in English** across the Hamburg ↔ Chiang Mai split and the time-zone gap.
 - **Engineering standards** as a senior: architecture decisions, code reviews and mentoring developers.
 
+## Payment platform
+
+From 2019 to 2021 I was the top contributor on a client's payment platform. The client stays unnamed.
+
+- **Stripe Connect** payouts and application fees, plus **PayPal** and **Braintree**.
+- **Refunds through an AWS SQS queue**, QR payments and webhooks.
+- Built on **Hapi, PostgreSQL and Redis**, with Jest/Mocha tests and Prometheus/Grafana monitoring.
+
 ## Architecture
 
 ```text

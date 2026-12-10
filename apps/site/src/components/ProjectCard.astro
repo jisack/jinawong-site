@@ -1,0 +1,363 @@
+---
+// Project card with a preview: a public screenshot or a high-level diagram.
+// The title link stretches over the card (whole card → case study); Repo/Live links sit above it.
+import { Picture } from "astro:assets";
+import Icon from "./Icon.astro";
+import ProjectDiagram from "./ProjectDiagram.astro";
+import type { Project } from "../data/projects";
+
+interface Props {
+  project: Project;
+  index: number;
+  featured?: boolean;
+}
+
+const { project: p, index, featured = false } = Astro.props;
+const id = `project-${index + 1}`;
+const pv = p.preview;
+const shot = {
+  formats: ["avif"] as "avif"[],
+  fallbackFormat: "webp" as const,
+  widths: [400, 640, 960, 1280],
+  sizes: featured ? "(min-width: 64rem) 640px, (min-width: 48rem) 50vw, 100vw" : "(min-width: 48rem) 50vw, 100vw",
+  width: 1280,
+  height: 800,
+  loading: "lazy" as const,
+  decoding: "async" as const,
+};
+---
+
+<li class:list={["card", { featured }]} data-reveal style={`--reveal-delay: ${index % 2}`}>
+  <div class="body">
+    <p class="meta">
+      <span>
+        {p.years} <span aria-hidden="true">·</span>
+      </span>
+      <span>{p.org}</span>
+    </p>
+    <h3 class="title" id={id}>
+      <a href={p.href}>{p.name}</a>
+    </h3>
+    <p class="tagline">{p.tagline}</p>
+    <p class="role">
+      <span class="k">Role</span> {p.role}
+    </p>
+    <ul class="stack" aria-label={`${p.name} stack`}>
+      {p.stack.map((t) => (
+        <li>{t}</li>
+      ))}
+    </ul>
+    <div class="foot">
+      <span class="go" aria-hidden="true">
+        {p.cta}
+        <Icon name="arrow-right" size={16} />
+      </span>
+      <div class="extras">
+        {p.visibility === "private" && (
+          <span class="badge">
+            <Icon name="lock" size={14} />
+            Private · case study
+          </span>
+        )}
+        {p.links?.map((l) => (
+          <a class="ext" href={l.href} rel="noopener">
+            {l.label}
+            <Icon name="arrow-up-right" size={14} />
+            <span class="visually-hidden">(GitHub)</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="preview">
+    {pv.kind === "diagram" ? (
+      <ProjectDiagram name={pv.name} label={pv.alt} />
+    ) : (
+      <>
+        <Picture src={pv.dark} alt={pv.alt} class="shot shot-dark" {...shot} />
+        <Picture src={pv.light} alt={pv.alt} class="shot shot-light" {...shot} />
+      </>
+    )}
+  </div>
+</li>
+
+<style lang="scss">
+  .card {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "preview"
+      "body";
+    min-width: 0;
+    overflow: hidden;
+    background: var(--jj-color-surface);
+    border: 1px solid var(--jj-color-border);
+    border-radius: var(--jj-radius-lg);
+    list-style: none;
+    transition:
+      border-color var(--jj-duration-base) var(--jj-ease),
+      box-shadow var(--jj-duration-base) var(--jj-ease),
+      transform var(--jj-duration-base) var(--jj-ease);
+
+    &:hover,
+    &:focus-within {
+      border-color: var(--jj-color-accent);
+      box-shadow: var(--jj-shadow-md);
+      transform: translateY(-3px);
+
+      .go {
+        color: var(--jj-color-accent);
+      }
+
+      .go :global(svg) {
+        transform: translateX(3px);
+      }
+
+      .preview :global(.flow) {
+        animation-play-state: running;
+      }
+
+      .preview :global(.shot) {
+        transform: scale(1.02);
+      }
+    }
+
+    &:has(.title a:focus-visible) {
+      box-shadow: var(--jj-focus-ring);
+    }
+  }
+
+  // ---------- preview ----------
+  .preview {
+    grid-area: preview;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: var(--jj-color-surface-2);
+    // Quiet dot grid behind diagrams.
+    background-image: radial-gradient(var(--jj-color-grid) 1px, transparent 1px);
+    background-size: 16px 16px;
+    border-bottom: 1px solid var(--jj-color-border);
+
+    :global(.diagram) {
+      padding: var(--jj-space-3);
+    }
+
+    :global(.shot) {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top left;
+      transition: transform var(--jj-duration-slow) var(--jj-ease);
+    }
+
+    :global(.shot-light) {
+      display: none;
+    }
+  }
+
+  :global(:root[data-theme="light"]) .preview {
+    :global(.shot-dark) {
+      display: none;
+    }
+
+    :global(.shot-light) {
+      display: block;
+    }
+  }
+
+  // ---------- body ----------
+  .body {
+    grid-area: body;
+    display: flex;
+    flex-direction: column;
+    gap: var(--jj-space-3);
+    min-width: 0;
+    padding: var(--jj-space-6);
+
+    @media (min-width: 48rem) {
+      padding: var(--jj-space-8);
+    }
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--jj-space-2);
+    margin: 0;
+    color: var(--jj-color-accent);
+    font-family: var(--jj-font-mono);
+    font-size: var(--jj-text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--jj-text-2xl);
+    font-weight: var(--jj-weight-bold);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+
+    a {
+      color: var(--jj-color-text);
+      text-decoration: none;
+
+      &:focus-visible {
+        outline: none;
+      }
+
+      // Whole card is the link target.
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+      }
+    }
+  }
+
+  .tagline {
+    max-width: 52ch;
+    margin: 0;
+    color: var(--jj-color-text-muted);
+    line-height: var(--jj-leading-body);
+  }
+
+  .role {
+    margin: 0;
+    font-size: var(--jj-text-sm);
+
+    .k {
+      margin-right: var(--jj-space-2);
+      color: var(--jj-color-text-muted);
+      font-family: var(--jj-font-mono);
+      font-size: var(--jj-text-xs);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--jj-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      padding: var(--jj-space-1) var(--jj-space-3);
+      background: var(--jj-color-surface-2);
+      border: 1px solid var(--jj-color-border);
+      border-radius: var(--jj-radius-pill);
+      color: var(--jj-color-text-muted);
+      font-family: var(--jj-font-mono);
+      font-size: var(--jj-text-xs);
+    }
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--jj-space-3);
+    margin-top: auto;
+    padding-top: var(--jj-space-4);
+    border-top: 1px solid var(--jj-color-border);
+  }
+
+  .go {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--jj-space-2);
+    color: var(--jj-color-text);
+    font-size: var(--jj-text-sm);
+    font-weight: var(--jj-weight-medium);
+    transition: color var(--jj-duration-base) var(--jj-ease);
+
+    :global(svg) {
+      transition: transform var(--jj-duration-base) var(--jj-ease);
+    }
+  }
+
+  .extras {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--jj-space-2);
+  }
+
+  .badge,
+  .ext {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--jj-space-1);
+    padding: var(--jj-space-1) var(--jj-space-3);
+    border: 1px solid var(--jj-color-border-strong);
+    border-radius: var(--jj-radius-pill);
+    font-family: var(--jj-font-mono);
+    font-size: var(--jj-text-xs);
+  }
+
+  .badge {
+    color: var(--jj-color-text-muted);
+  }
+
+  // Secondary links sit above the stretched title link.
+  .ext {
+    position: relative;
+    z-index: 1;
+    min-height: 2.25rem;
+    color: var(--jj-color-text);
+    text-decoration: none;
+
+    &:hover {
+      border-color: var(--jj-color-accent);
+      color: var(--jj-color-accent);
+    }
+  }
+
+  // ---------- featured: preview beside the copy on wide screens ----------
+  .featured {
+    @media (min-width: 64rem) {
+      grid-column: 1 / -1;
+      grid-template-rows: none;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      grid-template-areas: "body preview";
+
+      .preview {
+        aspect-ratio: auto;
+        min-height: 22rem;
+        border-bottom: 0;
+        border-left: 1px solid var(--jj-color-border);
+      }
+
+      .body {
+        padding: var(--jj-space-10);
+      }
+
+      .title {
+        font-size: var(--jj-text-3xl);
+      }
+
+      .tagline {
+        font-size: var(--jj-text-lg);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card:hover,
+    .card:focus-within {
+      transform: none;
+
+      .preview :global(.shot) {
+        transform: none;
+      }
+    }
+  }
+</style>

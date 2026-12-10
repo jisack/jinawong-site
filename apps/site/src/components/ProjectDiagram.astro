@@ -1,0 +1,204 @@
+---
+// High-level architecture sketch for a project card. Plain SVG drawn with theme tokens,
+// so it follows light/dark and costs no image request. Boxes and arrows only — no hostnames,
+// endpoints or internals (CLAUDE.md rule 2).
+import type { DiagramName } from "../data/projects";
+
+interface Props {
+  name: DiagramName;
+  label: string;
+}
+
+interface Node {
+  x: number;
+  y: number;
+  w: number;
+  text: string;
+  accent?: boolean;
+}
+
+interface Diagram {
+  /** Optional dashed group box with a caption above it. */
+  group?: { x: number; y: number; w: number; h: number; text: string };
+  nodes: Node[];
+  /** SVG path data; the "flow" edges are the ones that animate on hover. */
+  edges: string[];
+  flow: string[];
+}
+
+const H = 36;
+
+const diagrams: Record<DiagramName, Diagram> = {
+  getpod: {
+    group: { x: 24, y: 28, w: 352, h: 134, text: "pnpm + Turborepo monorepo" },
+    nodes: [
+      { x: 44, y: 44, w: 140, text: "web dashboard" },
+      { x: 216, y: 44, w: 140, text: "admin console" },
+      { x: 130, y: 112, w: 140, text: "Go APIs", accent: true },
+      { x: 24, y: 196, w: 104, text: "VMs" },
+      { x: 148, y: 196, w: 104, text: "AI models" },
+      { x: 272, y: 196, w: 104, text: "billing" },
+    ],
+    edges: [],
+    flow: [
+      "M114 80 V96 H200 V112",
+      "M286 80 V96 H200",
+      "M200 148 V180 H76 V196",
+      "M200 180 V196",
+      "M200 180 H324 V196",
+    ],
+  },
+  "content-studio": {
+    nodes: [
+      { x: 20, y: 62, w: 108, text: "web UI" },
+      { x: 20, y: 152, w: 108, text: "agents · MCP" },
+      { x: 158, y: 62, w: 112, text: "storyboards" },
+      { x: 158, y: 152, w: 112, text: "job workers", accent: true },
+      { x: 300, y: 36, w: 80, text: "voice" },
+      { x: 300, y: 107, w: 80, text: "image" },
+      { x: 300, y: 178, w: 80, text: "video" },
+    ],
+    edges: ["M128 80 H158", "M128 170 H143 V80 H158"],
+    flow: ["M214 98 V152", "M270 170 H285 V54 H300", "M285 125 H300", "M285 196 H300"],
+  },
+  agents: {
+    nodes: [
+      { x: 150, y: 16, w: 100, text: "Telegram" },
+      { x: 120, y: 76, w: 160, text: "claude-gateway", accent: true },
+      { x: 20, y: 136, w: 110, text: "content" },
+      { x: 145, y: 136, w: 110, text: "research" },
+      { x: 270, y: 136, w: 110, text: "ops" },
+      { x: 50, y: 206, w: 140, text: "MCP servers" },
+      { x: 210, y: 206, w: 140, text: "workers" },
+    ],
+    edges: ["M200 52 V76"],
+    flow: [
+      "M200 112 V124 H75 V136",
+      "M200 124 V136",
+      "M200 124 H325 V136",
+      "M75 172 V190 H325 V172",
+      "M200 172 V190",
+      "M120 190 V206",
+      "M280 190 V206",
+    ],
+  },
+  payments: {
+    nodes: [
+      { x: 16, y: 104, w: 96, text: "checkout" },
+      { x: 142, y: 104, w: 116, text: "payment API", accent: true },
+      { x: 142, y: 196, w: 116, text: "refund queue" },
+      { x: 288, y: 34, w: 96, text: "Stripe" },
+      { x: 288, y: 104, w: 96, text: "PayPal" },
+      { x: 288, y: 174, w: 96, text: "Braintree" },
+    ],
+    edges: ["M112 122 H142"],
+    flow: ["M258 122 H288", "M273 122 V52 H288", "M273 122 V192 H288", "M200 140 V196"],
+  },
+};
+
+const { name, label } = Astro.props;
+const d = diagrams[name];
+---
+
+<svg class="diagram" viewBox="0 0 400 250" role="img" aria-label={label} preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <marker id={`arrow-${name}`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 8 4 0 8z" class="tip"></path>
+    </marker>
+  </defs>
+  {d.group && (
+    <g class="group">
+      <rect x={d.group.x} y={d.group.y} width={d.group.w} height={d.group.h} rx="12" />
+      <text x={d.group.x + 4} y={d.group.y - 8}>
+        {d.group.text}
+      </text>
+    </g>
+  )}
+  {d.edges.map((p) => (
+    <path class="edge" d={p} marker-end={`url(#arrow-${name})`} />
+  ))}
+  {d.flow.map((p) => (
+    <path class="edge flow" d={p} />
+  ))}
+  {d.nodes.map((n) => (
+    <g class:list={["node", { accent: n.accent }]}>
+      <rect x={n.x} y={n.y} width={n.w} height={H} rx="8" />
+      <text x={n.x + n.w / 2} y={n.y + H / 2}>
+        {n.text}
+      </text>
+    </g>
+  ))}
+</svg>
+
+<style lang="scss">
+  .diagram {
+    display: block;
+    width: 100%;
+    height: 100%;
+    font-family: var(--jj-font-mono);
+  }
+
+  .group rect {
+    fill: none;
+    stroke: var(--jj-color-border-strong);
+    stroke-dasharray: 4 4;
+  }
+
+  .group text {
+    fill: var(--jj-color-text-muted);
+    font-size: 11px;
+  }
+
+  .edge {
+    fill: none;
+    stroke: var(--jj-color-border-strong);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  .flow {
+    stroke: var(--jj-color-accent);
+    stroke-dasharray: 3 5;
+    // Paused until the card is hovered or focused (ProjectCard runs it).
+    animation: flow 900ms linear infinite paused;
+  }
+
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -16;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flow {
+      animation: none;
+    }
+  }
+
+  .tip {
+    fill: var(--jj-color-border-strong);
+  }
+
+  .node rect {
+    fill: var(--jj-color-surface);
+    stroke: var(--jj-color-border-strong);
+    stroke-width: 1.25;
+  }
+
+  .node text {
+    dominant-baseline: central;
+    fill: var(--jj-color-text);
+    font-size: 13px;
+    text-anchor: middle;
+  }
+
+  .accent rect {
+    fill: var(--jj-color-accent-soft);
+    stroke: var(--jj-color-accent);
+  }
+
+  .accent text {
+    fill: var(--jj-color-accent-soft-text);
+    font-weight: 700;
+  }
+</style>

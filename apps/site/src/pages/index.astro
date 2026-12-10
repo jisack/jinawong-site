@@ -6,13 +6,16 @@ import ContactCta from "../components/ContactCta.astro";
 import Icon from "../components/Icon.astro";
 import MeshBackground from "../components/MeshBackground.astro";
 import StackGrid from "../components/StackGrid.astro";
-import WorkCard from "../components/WorkCard.astro";
+import ProjectCard from "../components/ProjectCard.astro";
 import { coreStrengths, experience, githubAccounts, profile, toolbox } from "../data/profile";
 import Base from "../layouts/Base.astro";
-import { getCaseStudies } from "../lib/caseStudies";
+import { projects } from "../data/projects";
+import { caseStudyHref, getCaseStudies } from "../lib/caseStudies";
 import { SITE } from "../site.config";
 
 const studies = await getCaseStudies();
+// Case studies that no project card already opens directly.
+const moreStudies = studies.filter((s) => !projects.some((p) => p.href === caseStudyHref(s)));
 // Decorative ticker: every tool from the toolbox, rendered twice for a seamless loop.
 const ticker = toolbox.flatMap((g) => g.items);
 ---
@@ -134,17 +137,29 @@ const ticker = toolbox.flatMap((g) => g.items);
         id="work-title"
         eyebrow="Selected work"
         title="What I've built"
-        description="Each one is a short case study: the problem, what I built, the stack and the outcome."
+        description="Products at work and on my own. Private work gets a diagram, not a screenshot."
       />
       <a class="all" href="/work/">
         All case studies <Icon name="arrow-right" size={16} />
       </a>
     </div>
     <ul class="work">
-      {studies.map((s, i) => (
-        <WorkCard study={s} index={i} featured={i === 0} />
+      {projects.map((p, i) => (
+        <ProjectCard project={p} index={i} featured={i === 0} />
       ))}
     </ul>
+    {moreStudies.length > 0 && (
+      <nav class="more" aria-label="More case studies">
+        <span class="more-k">More case studies</span>
+        <ul>
+          {moreStudies.map((s) => (
+            <li>
+              <a href={caseStudyHref(s)}>{s.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
   </section>
 
   <section class="section container exp" aria-labelledby="exp-title">
@@ -560,6 +575,38 @@ const ticker = toolbox.flatMap((g) => g.items);
     @media (min-width: 48rem) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+  }
+
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--jj-space-2) var(--jj-space-5);
+    padding-top: var(--jj-space-2);
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--jj-space-2) var(--jj-space-5);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      font-weight: var(--jj-weight-medium);
+    }
+  }
+
+  .more-k {
+    color: var(--jj-color-text-muted);
+    font-family: var(--jj-font-mono);
+    font-size: var(--jj-text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .exp {
