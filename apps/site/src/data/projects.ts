@@ -117,7 +117,7 @@ export const projects: Project[] = [
       kind: "screenshot",
       dark: siteDark,
       light: siteLight,
-      alt: "The home page of jj.jisack.xyz: name, photo and a short terminal block.",
+      alt: "The “What I’ve built” section of jj.jisack.xyz: project cards with diagrams.",
     },
   },
 ];
