@@ -36,6 +36,7 @@ const full = async (src: ImageMetadata) => ({
   avif: (await getImage({ src, format: "avif", width: 1440 })).src,
 });
 const group = `${id}-gallery`;
+const lbCaption = pv.kind === "gallery" ? [pv.caption, pv.source?.label].filter(Boolean).join(" · ") : "";
 const gallery =
   pv.kind === "gallery"
     ? await Promise.all(
@@ -50,7 +51,7 @@ const gallery =
               "data-lb-index": String(i),
               "data-lb-title": img.title,
               "data-lb-alt": img.alt,
-              "data-lb-caption": pv.caption,
+              "data-lb-caption": lbCaption,
               "data-lb-webp": dark.webp,
               "data-lb-avif": dark.avif,
               ...(light ? { "data-lb-webp-light": light.webp, "data-lb-avif-light": light.avif } : {}),
@@ -120,7 +121,18 @@ const [lead, ...rest] = gallery;
         <span class="visually-hidden">(view larger)</span>
       </a>
       <figcaption class="g-foot">
-        <span class="g-cap">{pv.caption}</span>
+        <span class="g-cap">
+          {pv.caption}
+          {pv.source && (
+            <>
+              <span aria-hidden="true"> · </span>
+              <a class="g-src" href={pv.source.href} rel="noopener">
+                {pv.source.label}
+                <Icon name="arrow-up-right" size={12} />
+              </a>
+            </>
+          )}
+        </span>
         {rest.length > 0 && (
           <span class="thumbs">
             {rest.map((g) => (
@@ -292,6 +304,29 @@ const [lead, ...rest] = gallery;
     font-family: var(--jj-font-mono);
     font-size: var(--jj-text-xs);
     letter-spacing: 0.04em;
+  }
+
+  // Source credit link, above the stretched card link.
+  .g-src {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--jj-space-1);
+    padding-block: var(--jj-space-2);
+    color: var(--jj-color-text);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+
+    &:hover {
+      color: var(--jj-color-accent);
+    }
+
+    &:focus-visible {
+      outline: none;
+      border-radius: var(--jj-radius-sm);
+      box-shadow: var(--jj-focus-ring);
+    }
   }
 
   .thumbs {

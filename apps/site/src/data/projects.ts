@@ -1,7 +1,8 @@
 // Project showcase on the home page. Every claim here must already be in profile.ts or a case study.
 // Previews: a high-level diagram (ProjectDiagram.astro), a screenshot of something public I own, or a
-// gallery for my own independent products. Galleries show the real UI with sample data only, or a clearly
-// labelled illustration. Never employer or client systems, real users or real numbers (CLAUDE.md rule 2).
+// gallery. Galleries show the real UI with sample data only, a clearly labelled illustration, or official
+// screenshots the company already publishes (credited and linked). Never private employer or client
+// systems, real users or real numbers (CLAUDE.md rule 2).
 import type { ImageMetadata } from "astro";
 import siteDark from "../assets/projects/jinawong-site-dark.png";
 import siteLight from "../assets/projects/jinawong-site-light.png";
@@ -12,6 +13,9 @@ import rosterDark from "../assets/projects/agents-roster-dark.png";
 import rosterLight from "../assets/projects/agents-roster-light.png";
 import flowDark from "../assets/projects/agents-task-flow-dark.png";
 import flowLight from "../assets/projects/agents-task-flow-light.png";
+import gpChat from "../assets/projects/getpod-chat-view.png";
+import gpMenus from "../assets/projects/getpod-all-menus.png";
+import gpIntro from "../assets/projects/getpod-intro-poster.png";
 
 export type DiagramName = "getpod" | "content-studio" | "agents" | "payments";
 
@@ -29,7 +33,7 @@ export type ProjectPreview =
   | { kind: "screenshot"; dark: ImageMetadata; light: ImageMetadata; alt: string }
   | { kind: "diagram"; name: DiagramName; alt: string }
   /** First image is the card preview; the rest are thumbnails. All open in the lightbox. */
-  | { kind: "gallery"; caption: string; images: GalleryImage[] };
+  | { kind: "gallery"; caption: string; source?: ProjectLink; images: GalleryImage[] };
 
 export interface ProjectLink {
   label: string;
@@ -67,10 +71,28 @@ export const projects: Project[] = [
     href: "/work/getpod-platform/",
     cta: "Read case study",
     visibility: "private",
+    // Official screenshots published on docs.getpod.ai (Crown Labs), credited and linked.
     preview: {
-      kind: "diagram",
-      name: "getpod",
-      alt: "Diagram: a monorepo with a web dashboard and an admin console on top of Go APIs for VMs, AI models and billing.",
+      kind: "gallery",
+      caption: "Official screenshots",
+      source: { label: "docs.getpod.ai", href: "https://docs.getpod.ai/" },
+      images: [
+        {
+          title: "Chat view",
+          alt: "GetPod web app, chat view: a sidebar with New Chat, Agents, Files, Terminal, Providers, Connectors and Apps, recent chats and a daily usage panel with CPU, RAM and disk. The main panel shows “Start a new chat” with agent picks, a message box and sample prompts.",
+          src: gpChat,
+        },
+        {
+          title: "All Menus",
+          alt: "GetPod web app with the All Menus panel open: a searchable, reorderable list of New Chat, Agents, Files, Terminal, Providers, Connectors, Apps, Ports, Skills and Cron Jobs, over the Providers page.",
+          src: gpMenus,
+        },
+        {
+          title: "Video: What is GetPod?",
+          alt: "Poster for the official “What is GetPod?” introduction video: the GetPod.ai logo, the title, a “Thai narration + English captions” label and a browser window running a sample Next.js app.",
+          src: gpIntro,
+        },
+      ],
     },
   },
   {
