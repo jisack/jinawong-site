@@ -1,0 +1,168 @@
+---
+// One shared image viewer for every `a[data-lightbox]` on the page (see bindLightbox in @jj/ui/theme).
+// Native <dialog>: the browser traps focus, closes on Esc and puts it in the top layer.
+// Without JS this never opens and the links open the image files instead.
+import Icon from "./Icon.astro";
+---
+
+<dialog class="lightbox" aria-labelledby="lb-title" data-lightbox-dialog>
+  <div class="bar">
+    <p class="title" id="lb-title">
+      <span data-lb-title></span>
+      <span class="count" data-lb-count></span>
+    </p>
+    <button type="button" class="btn" data-lb-close aria-label="Close">
+      <Icon name="close" />
+    </button>
+  </div>
+  <figure class="fig">
+    <picture>
+      <source type="image/avif" data-lb-source />
+      <img data-lb-img alt="" width="1440" height="900" decoding="async" />
+    </picture>
+    <figcaption class="cap" data-lb-caption></figcaption>
+  </figure>
+  <div class="nav">
+    <button type="button" class="btn" data-lb-prev aria-label="Previous image">
+      <Icon name="arrow-left" />
+    </button>
+    <span class="hint" aria-hidden="true">
+      ← → to browse · Esc to close
+    </span>
+    <button type="button" class="btn" data-lb-next aria-label="Next image">
+      <Icon name="arrow-right" />
+    </button>
+  </div>
+</dialog>
+
+<script>
+  import { bindLightbox } from "@jj/ui/theme";
+  bindLightbox(document.querySelector<HTMLDialogElement>("[data-lightbox-dialog]"));
+</script>
+
+<style lang="scss">
+  .lightbox {
+    width: min(100% - var(--jj-space-4), 72rem);
+    max-width: none;
+    max-height: calc(100dvh - var(--jj-space-4));
+    padding: var(--jj-space-3);
+    overflow: auto;
+    background: var(--jj-color-surface);
+    border: 1px solid var(--jj-color-border-strong);
+    border-radius: var(--jj-radius-lg);
+    box-shadow: var(--jj-shadow-md);
+    color: var(--jj-color-text);
+
+    &[open] {
+      display: flex;
+      flex-direction: column;
+      gap: var(--jj-space-2);
+    }
+
+    &::backdrop {
+      background: color-mix(in srgb, var(--jj-color-bg) 88%, transparent);
+    }
+
+    @media (min-width: 48rem) {
+      padding: var(--jj-space-4);
+    }
+  }
+
+  :global(:root:has(.lightbox[open])) {
+    overflow: hidden;
+  }
+
+  .bar,
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--jj-space-3);
+  }
+
+  .title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--jj-space-1) var(--jj-space-3);
+    min-width: 0;
+    margin: 0;
+    font-weight: var(--jj-weight-medium);
+  }
+
+  .count,
+  .cap,
+  .hint {
+    color: var(--jj-color-text-muted);
+    font-family: var(--jj-font-mono);
+    font-size: var(--jj-text-xs);
+  }
+
+  .fig {
+    display: grid;
+    gap: var(--jj-space-2);
+    min-height: 0;
+    margin: 0;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: calc(100dvh - 10rem);
+      object-fit: contain;
+      background: var(--jj-color-surface-2);
+      border: 1px solid var(--jj-color-border);
+      border-radius: var(--jj-radius-md);
+    }
+  }
+
+  .hint {
+    display: none;
+
+    @media (min-width: 48rem) and (hover: hover) and (pointer: fine) {
+      display: inline;
+    }
+  }
+
+  .btn {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    background: var(--jj-color-surface-2);
+    border: 1px solid var(--jj-color-border-strong);
+    border-radius: var(--jj-radius-pill);
+    color: var(--jj-color-text);
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--jj-color-accent);
+      color: var(--jj-color-accent);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--jj-focus-ring);
+    }
+
+    &[hidden] {
+      visibility: hidden;
+      display: inline-grid;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lightbox[open] {
+      animation: lb-in var(--jj-duration-base) var(--jj-ease);
+    }
+  }
+
+  @keyframes lb-in {
+    from {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+</style>

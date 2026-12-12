@@ -1,15 +1,35 @@
 // Project showcase on the home page. Every claim here must already be in profile.ts or a case study.
-// Previews: a real screenshot only for public things I own; everything else gets a high-level diagram
-// (ProjectDiagram.astro). Never screenshots of employer, client or private systems (CLAUDE.md rule 2).
+// Previews: a high-level diagram (ProjectDiagram.astro), a screenshot of something public I own, or a
+// gallery for my own independent products. Galleries show the real UI with sample data only, or a clearly
+// labelled illustration. Never employer or client systems, real users or real numbers (CLAUDE.md rule 2).
 import type { ImageMetadata } from "astro";
 import siteDark from "../assets/projects/jinawong-site-dark.png";
 import siteLight from "../assets/projects/jinawong-site-light.png";
+import csCanvas from "../assets/projects/content-studio-canvas.png";
+import csVoice from "../assets/projects/content-studio-voice.png";
+import csLibrary from "../assets/projects/content-studio-library.png";
+import rosterDark from "../assets/projects/agents-roster-dark.png";
+import rosterLight from "../assets/projects/agents-roster-light.png";
+import flowDark from "../assets/projects/agents-task-flow-dark.png";
+import flowLight from "../assets/projects/agents-task-flow-light.png";
 
 export type DiagramName = "getpod" | "content-studio" | "agents" | "payments";
 
+export interface GalleryImage {
+  /** Short name, shown as the lightbox heading. */
+  title: string;
+  alt: string;
+  /** Dark-theme image (or the only one). */
+  src: ImageMetadata;
+  /** Optional light-theme twin. */
+  light?: ImageMetadata;
+}
+
 export type ProjectPreview =
   | { kind: "screenshot"; dark: ImageMetadata; light: ImageMetadata; alt: string }
-  | { kind: "diagram"; name: DiagramName; alt: string };
+  | { kind: "diagram"; name: DiagramName; alt: string }
+  /** First image is the card preview; the rest are thumbnails. All open in the lightbox. */
+  | { kind: "gallery"; caption: string; images: GalleryImage[] };
 
 export interface ProjectLink {
   label: string;
@@ -63,9 +83,25 @@ export const projects: Project[] = [
     cta: "Read case study",
     visibility: "private",
     preview: {
-      kind: "diagram",
-      name: "content-studio",
-      alt: "Diagram: the web UI and agents over MCP share storyboards; job workers call voice, image and video providers.",
+      kind: "gallery",
+      caption: "Real UI · sample data",
+      images: [
+        {
+          title: "Scene review canvas",
+          alt: "Content Studio scene review canvas: five storyboard scenes for a sample reel, “Why does bread rise?”, each marked pass, fail or pending.",
+          src: csCanvas,
+        },
+        {
+          title: "Voice Studio",
+          alt: "Content Studio Voice Studio: page, engine and voice pickers on the left, sample voice-over takes with players on the right.",
+          src: csVoice,
+        },
+        {
+          title: "Content library",
+          alt: "Content Studio library: a grid of sample reels from four demo pages, each with a status badge.",
+          src: csLibrary,
+        },
+      ],
     },
   },
   {
@@ -80,9 +116,22 @@ export const projects: Project[] = [
     visibility: "private",
     links: [{ label: "claude-gateway", href: "https://github.com/0xTH0R/claude-gateway" }],
     preview: {
-      kind: "diagram",
-      name: "agents",
-      alt: "Diagram: Telegram talks to claude-gateway, which routes to specialist agents backed by MCP servers and workers.",
+      kind: "gallery",
+      caption: "Illustration · not a product screenshot",
+      images: [
+        {
+          title: "Agent roster (illustration)",
+          alt: "Illustration styled as a terminal: a status table of agents with role labels, model, channel, heartbeat and skill count. The command shown is stylised, not a real CLI.",
+          src: rosterDark,
+          light: rosterLight,
+        },
+        {
+          title: "One task, end to end (illustration)",
+          alt: "Illustration styled as a terminal: the event log of one sample task, from a Telegram message to a worker, a checkpoint, staged files and a summary. Sample text.",
+          src: flowDark,
+          light: flowLight,
+        },
+      ],
     },
   },
   {
