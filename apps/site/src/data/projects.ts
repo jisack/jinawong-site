@@ -16,6 +16,10 @@ import flowLight from "../assets/projects/agents-task-flow-light.png";
 import gpChat from "../assets/projects/getpod-chat-view.png";
 import gpMenus from "../assets/projects/getpod-all-menus.png";
 import gpIntro from "../assets/projects/getpod-intro-poster.png";
+import diOrgs from "../assets/projects/data-import-orgs.webp";
+import diModel from "../assets/projects/data-import-data-model.webp";
+import diOrgDetail from "../assets/projects/data-import-org-detail.webp";
+import diGraphql from "../assets/projects/data-import-graphql.webp";
 
 export type DiagramName = "getpod" | "content-studio" | "agents" | "payments";
 
@@ -170,6 +174,46 @@ export const projects: Project[] = [
       kind: "diagram",
       name: "payments",
       alt: "Diagram: checkout calls a payment API that pays out through Stripe Connect, PayPal and Braintree, with refunds on a queue.",
+    },
+  },
+  {
+    name: "Data-import SaaS",
+    tagline:
+      "A B2B platform where companies collect and map supplier and product data. I worked on the NestJS + GraphQL backend: organizations, data models, auth and pipeline analytics.",
+    org: "20Scoops CNX · client work",
+    role: "Backend engineer",
+    years: "2021 – 2022",
+    stack: ["NestJS", "GraphQL", "MongoDB", "Nx", "AWS S3"],
+    href: "/work/20scoops-german-startups/",
+    cta: "Read case study",
+    visibility: "private",
+    // Re-run locally in Docker in Dec 2026 from the 2022 code: dummy config, outbound network blocked,
+    // fictional organizations and columns only. Product name hidden in the header.
+    preview: {
+      kind: "gallery",
+      caption: "Local run with sample data",
+      images: [
+        {
+          title: "Organizations",
+          alt: "Admin console, Organization Management: a table of four fictional sample organizations (Acme Sample Co, Globex Demo GmbH, Initech Test Ltd, Umbrella Fake Inc) with URL, brand color and a Details button.",
+          src: diOrgs,
+        },
+        {
+          title: "Data model columns",
+          alt: "Admin console, product data model: six sample columns (SKU, product name, category, price, in stock, EAN) with type, internal key, label and Required validation.",
+          src: diModel,
+        },
+        {
+          title: "Organization settings",
+          alt: "Admin console, organization details form for the sample organization Acme Sample Co: name, meta title, description and a primary color picker.",
+          src: diOrgDetail,
+        },
+        {
+          title: "GraphQL API",
+          alt: "GraphQL Playground on the local backend: an introspection query for the organization type, its JSON result and the schema panel listing types and inputs.",
+          src: diGraphql,
+        },
+      ],
     },
   },
   {
