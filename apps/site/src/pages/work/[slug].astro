@@ -1,9 +1,13 @@
 ---
 import { render } from "astro:content";
 import { MetricStat, Tag } from "@jj/ui";
+import CaseStudyGallery from "../../components/CaseStudyGallery.astro";
 import Icon from "../../components/Icon.astro";
+import Lightbox from "../../components/Lightbox.astro";
 import PageHero from "../../components/PageHero.astro";
+import ProjectDiagram from "../../components/ProjectDiagram.astro";
 import Base from "../../layouts/Base.astro";
+import { mediaFor } from "../../data/caseStudyMedia";
 import { caseStudyHref, getCaseStudies, type CaseStudy } from "../../lib/caseStudies";
 
 export async function getStaticPaths() {
@@ -22,6 +26,7 @@ interface Props {
 const { entry, next } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
+const media = mediaFor(entry.id);
 ---
 
 <Base title={data.title} description={data.summary} type="article">
@@ -71,6 +76,21 @@ const { Content } = await render(entry);
       <h2>The problem</h2>
       <p class="problem">{data.problem}</p>
       <Content />
+      {media?.diagram && (
+        <>
+          <h2>Architecture</h2>
+          <figure class="diagram">
+            <ProjectDiagram name={media.diagram.name} label={media.diagram.alt} />
+            {media.diagram.note && <figcaption>{media.diagram.note}</figcaption>}
+          </figure>
+        </>
+      )}
+      {media?.gallery && (
+        <>
+          <h2>Screens</h2>
+          <CaseStudyGallery id={entry.id} caption={media.gallery.caption} images={media.gallery.images} />
+        </>
+      )}
       <h2>Outcome</h2>
       <ul class="outcome">
         {data.outcome.map((o) => (
@@ -88,6 +108,7 @@ const { Content } = await render(entry);
       </a>
     </nav>
   </article>
+  {media?.gallery && <Lightbox />}
 </Base>
 
 <style lang="scss">
@@ -200,6 +221,20 @@ const { Content } = await render(entry);
 
     :global(li::marker) {
       color: var(--jj-color-accent);
+    }
+  }
+
+  .diagram {
+    margin: var(--jj-space-6) 0 0;
+    padding: var(--jj-space-5);
+    background: var(--jj-color-surface);
+    border: 1px solid var(--jj-color-border);
+    border-radius: var(--jj-radius-lg);
+
+    figcaption {
+      margin-top: var(--jj-space-3);
+      color: var(--jj-color-text-muted);
+      font-size: var(--jj-text-sm);
     }
   }
 

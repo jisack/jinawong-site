@@ -94,6 +94,18 @@ const diagrams: Record<DiagramName, Diagram> = {
     edges: ["M112 122 H142"],
     flow: ["M258 122 H288", "M273 122 V52 H288", "M273 122 V192 H288", "M200 140 V196"],
   },
+  "data-import": {
+    group: { x: 12, y: 50, w: 128, h: 150, text: "importer SDK" },
+    nodes: [
+      { x: 24, y: 66, w: 104, text: "React" },
+      { x: 24, y: 148, w: 104, text: "Angular" },
+      { x: 160, y: 107, w: 132, text: "NestJS GraphQL", accent: true },
+      { x: 312, y: 66, w: 76, text: "MongoDB" },
+      { x: 312, y: 148, w: 76, text: "S3 files" },
+    ],
+    edges: [],
+    flow: ["M128 84 H144 V125 H160", "M128 166 H144 V125", "M292 125 H302 V84 H312", "M302 125 V166 H312"],
+  },
 };
 
 const { name, label } = Astro.props;

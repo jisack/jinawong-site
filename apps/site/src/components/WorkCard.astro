@@ -1,24 +1,30 @@
 ---
 // Large case-study card: index number, headline metric, stack, hover glow.
 // The title link stretches over the card, so the whole card is one target.
+import { Picture } from "astro:assets";
 import Icon from "./Icon.astro";
+import type { GalleryImage } from "../data/projects";
 import { caseStudyHref, type CaseStudy } from "../lib/caseStudies";
 
 interface Props {
   study: CaseStudy;
   index: number;
   featured?: boolean;
+  /** Span the whole row (a last card that would sit alone). */
+  wide?: boolean;
+  /** Optional screenshot, shown beside the copy on wide cards and above the footer otherwise. */
+  thumb?: GalleryImage;
   headingLevel?: 2 | 3;
 }
 
-const { study, index, featured = false, headingLevel = 3 } = Astro.props;
+const { study, index, featured = false, wide = false, thumb, headingLevel = 3 } = Astro.props;
 const { data } = study;
 const Heading = `h${headingLevel}` as const;
 const metric = data.metrics[0];
 const num = String(index + 1).padStart(2, "0");
 ---
 
-<li class:list={["card", { featured }]} data-reveal style={`--reveal-delay: ${index % 2}`}>
+<li class:list={["card", { featured, wide, "has-thumb": thumb }]} data-reveal style={`--reveal-delay: ${index % 2}`}>
   <span class="num" aria-hidden="true">
     {num}
   </span>
@@ -36,6 +42,22 @@ const num = String(index + 1).padStart(2, "0");
       ))}
     </ul>
   </div>
+  {thumb && (
+    <div class="thumb">
+      <Picture
+        src={thumb.src}
+        alt={thumb.alt}
+        formats={["avif"]}
+        fallbackFormat="webp"
+        widths={[400, 720, 1080]}
+        sizes="(min-width: 64rem) 560px, (min-width: 48rem) 90vw, 100vw"
+        width={1440}
+        height={900}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  )}
   <div class="side">
     {metric && (
       <p class="metric">
@@ -141,6 +163,12 @@ const num = String(index + 1).padStart(2, "0");
 
   .eyebrow {
     margin: 0;
+
+    // Keep the date clear of the index number on narrow cards.
+    @media (max-width: 47.99rem) {
+      padding-right: var(--jj-space-16);
+    }
+
     color: var(--jj-color-accent);
     font-family: var(--jj-font-mono);
     font-size: var(--jj-text-xs);
@@ -240,6 +268,58 @@ const num = String(index + 1).padStart(2, "0");
 
     :global(svg) {
       transition: transform var(--jj-duration-base) var(--jj-ease);
+    }
+  }
+
+  .thumb {
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: var(--jj-color-surface-2);
+    border: 1px solid var(--jj-color-border);
+    border-radius: var(--jj-radius-md);
+
+    :global(img) {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top left;
+    }
+  }
+
+  // Wide: spans the row. With a thumbnail, copy and footer on the left, image on the right.
+  .wide {
+    @media (min-width: 48rem) {
+      grid-column: 1 / -1;
+    }
+
+    &.has-thumb {
+      @media (min-width: 64rem) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: var(--jj-space-12);
+        padding: var(--jj-space-12);
+
+        .main {
+          grid-column: 1;
+          grid-row: 1;
+        }
+
+        .side {
+          grid-column: 1;
+          grid-row: 2;
+        }
+
+        .thumb {
+          grid-column: 2;
+          grid-row: 1 / span 2;
+          align-self: center;
+        }
+
+        // The index number would sit on the image; keep it out of the way.
+        .num {
+          display: none;
+        }
+      }
     }
   }
 

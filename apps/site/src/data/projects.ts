@@ -23,7 +23,7 @@ import diPortal from "../assets/projects/data-import-supplier-portal.webp";
 import diModel from "../assets/projects/data-import-data-model.webp";
 import diGraphql from "../assets/projects/data-import-graphql.webp";
 
-export type DiagramName = "getpod" | "content-studio" | "agents" | "payments";
+export type DiagramName = "getpod" | "content-studio" | "agents" | "payments" | "data-import";
 
 export interface GalleryImage {
   /** Short name, shown as the lightbox heading. */
@@ -64,6 +64,46 @@ export interface Project {
   links?: ProjectLink[];
   preview: ProjectPreview;
 }
+
+/**
+ * Data-import SaaS: re-run locally in Docker in Dec 2026 from the 2022 code with dummy config, outbound
+ * network blocked, fictional data only and the product name hidden. The importer's private ML matching
+ * package was not available, so a plain string-similarity stub stood in for it; the mapping shot says so.
+ * Shared by the home-page card and the /work/data-import-saas/ case study.
+ * TODO(confirm): Jinawong to OK showing a client product's UI (sample data, local run) under CLAUDE.md rule 2.
+ */
+export const dataImportShots: GalleryImage[] = [
+  {
+    title: "Import: upload a file",
+    alt: "Embeddable importer, first step: an “Import product catalogue” drop zone for XLSX, CSV and XLS files with template downloads, and a five-step bar (Upload, Sheet Selection, Header Selection, Match Columns, Review Entries).",
+    src: diUpload,
+  },
+  {
+    title: "Import: map columns (matcher stubbed for local run)",
+    alt: "Importer Match Columns step for a sample product CSV: file headers such as Item Title, Article No., Product group, Unit price (EUR), Qty on hand and Listed mapped to the target columns, with category values like “Electronic” mapped to “Electronics”. The ML matching engine was replaced by a simple stub for this local run.",
+    src: diMatch,
+  },
+  {
+    title: "Import: review and validation",
+    alt: "Importer Review Entries step: a grid of ten sample products with four cells flagged, including a duplicate SKU, a missing SKU, a price written as “eur 42” and a tooltip that reads “Use the format ABC-1234”.",
+    src: diReview,
+  },
+  {
+    title: "Supplier portal",
+    alt: "Supplier onboarding portal for a fictional customer: a four-step bar (Company Information, Product Information, Summary, Confirm form request), a “Fill in the partnership form” button and CSV/Excel template downloads.",
+    src: diPortal,
+  },
+  {
+    title: "Admin: data model columns",
+    alt: "Admin console, product data model: six sample columns (SKU, product name, category, price, in stock, EAN) with type, internal key, label and Required validation.",
+    src: diModel,
+  },
+  {
+    title: "GraphQL API",
+    alt: "GraphQL Playground on the local backend: an introspection query for the organization type, its JSON result and the schema panel listing types and inputs.",
+    src: diGraphql,
+  },
+];
 
 export const projects: Project[] = [
   {
@@ -186,47 +226,15 @@ export const projects: Project[] = [
     role: "Backend engineer",
     years: "2021 – 2022",
     stack: ["NestJS", "GraphQL", "MongoDB", "Nx", "AWS S3"],
-    href: "/work/20scoops-german-startups/",
+    href: "/work/data-import-saas/",
     cta: "Read case study",
     visibility: "private",
-    // Re-run locally in Docker in Dec 2026 from the 2022 code: dummy config, outbound network blocked,
-    // fictional data only, product name hidden. The importer's private ML matching package was not
-    // available, so a plain string-similarity stub stood in for it; the mapping shot says so.
+    // Local run with sample data — see dataImportShots above.
+    // TODO(confirm): product/client name stays hidden until Jinawong confirms it may be shown.
     preview: {
       kind: "gallery",
       caption: "Local run with sample data",
-      images: [
-        {
-          title: "Import: upload a file",
-          alt: "Embeddable importer, first step: an “Import product catalogue” drop zone for XLSX, CSV and XLS files with template downloads, and a five-step bar (Upload, Sheet Selection, Header Selection, Match Columns, Review Entries).",
-          src: diUpload,
-        },
-        {
-          title: "Import: map columns (matcher stubbed for local run)",
-          alt: "Importer Match Columns step for a sample product CSV: file headers such as Item Title, Article No., Product group, Unit price (EUR), Qty on hand and Listed mapped to the target columns, with category values like “Electronic” mapped to “Electronics”. The ML matching engine was replaced by a simple stub for this local run.",
-          src: diMatch,
-        },
-        {
-          title: "Import: review and validation",
-          alt: "Importer Review Entries step: a grid of ten sample products with four cells flagged, including a duplicate SKU, a missing SKU, a price written as “eur 42” and a tooltip that reads “Use the format ABC-1234”.",
-          src: diReview,
-        },
-        {
-          title: "Supplier portal",
-          alt: "Supplier onboarding portal for a fictional customer: a four-step bar (Company Information, Product Information, Summary, Confirm form request), a “Fill in the partnership form” button and CSV/Excel template downloads.",
-          src: diPortal,
-        },
-        {
-          title: "Admin: data model columns",
-          alt: "Admin console, product data model: six sample columns (SKU, product name, category, price, in stock, EAN) with type, internal key, label and Required validation.",
-          src: diModel,
-        },
-        {
-          title: "GraphQL API",
-          alt: "GraphQL Playground on the local backend: an introspection query for the organization type, its JSON result and the schema panel listing types and inputs.",
-          src: diGraphql,
-        },
-      ],
+      images: dataImportShots,
     },
   },
   {

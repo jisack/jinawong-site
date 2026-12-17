@@ -2,9 +2,12 @@
 import PageHero from "../../components/PageHero.astro";
 import WorkCard from "../../components/WorkCard.astro";
 import Base from "../../layouts/Base.astro";
+import { thumbFor } from "../../data/caseStudyMedia";
 import { getCaseStudies } from "../../lib/caseStudies";
 
 const studies = await getCaseStudies();
+// With the featured card on its own row, an even count leaves the last card alone: let it span the row.
+const lastIsAlone = studies.length % 2 === 0;
 ---
 
 <Base title="Work" description="Case studies: the problem, what I built, the stack and the outcome.">
@@ -12,14 +15,21 @@ const studies = await getCaseStudies();
     <p class="kicker">Work</p>
     <h1 id="work-title">Case studies</h1>
     <p class="lede">
-      Most of my work is private, so these describe the problem, the architecture and the results — no screenshots or
-      internal code.
+      Most of my work is private, so these describe the problem, the architecture and the results. Screens show sample
+      data only — no internal code or real user data.
     </p>
   </PageHero>
   <section class="section container" aria-label="All case studies">
     <ul class="work">
       {studies.map((s, i) => (
-        <WorkCard study={s} index={i} featured={i === 0} headingLevel={2} />
+        <WorkCard
+          study={s}
+          index={i}
+          featured={i === 0}
+          wide={lastIsAlone && i === studies.length - 1}
+          thumb={thumbFor(s.id)}
+          headingLevel={2}
+        />
       ))}
     </ul>
   </section>

@@ -1,0 +1,143 @@
+---
+// Screenshot grid for a case study. Each image links to its full-size file (works without JS);
+// with JS the shared <Lightbox /> opens instead, using the same data-lb-* contract as ProjectCard.
+import { Picture, getImage } from "astro:assets";
+import Icon from "./Icon.astro";
+import type { GalleryImage } from "../data/projects";
+
+interface Props {
+  id: string;
+  caption: string;
+  images: GalleryImage[];
+}
+
+const { id, caption, images } = Astro.props;
+const group = `${id}-gallery`;
+const shot = {
+  formats: ["avif"] as "avif"[],
+  fallbackFormat: "webp" as const,
+  widths: [400, 720, 1080],
+  sizes: "(min-width: 40rem) 340px, 100vw",
+  width: 1440,
+  height: 900,
+  loading: "lazy" as const,
+  decoding: "async" as const,
+};
+const items = await Promise.all(
+  images.map(async (img, i) => {
+    const webp = (await getImage({ src: img.src, format: "webp", width: 1440 })).src;
+    const avif = (await getImage({ src: img.src, format: "avif", width: 1440 })).src;
+    return { ...img, i, webp, avif };
+  }),
+);
+---
+
+<ul class="grid" aria-label={`Screenshots: ${caption}`}>
+  {items.map((g) => (
+    <li>
+      <figure>
+        <a
+          class="frame"
+          href={g.webp}
+          data-lightbox={group}
+          data-lb-index={String(g.i)}
+          data-lb-title={g.title}
+          data-lb-alt={g.alt}
+          data-lb-caption={caption}
+          data-lb-webp={g.webp}
+          data-lb-avif={g.avif}
+        >
+          <Picture src={g.src} alt={g.alt} class="shot" {...shot} />
+          <span class="hint" aria-hidden="true">
+            <Icon name="maximize" size={14} />
+          </span>
+          <span class="visually-hidden">(view larger)</span>
+        </a>
+        <figcaption>
+          <span class="t">{g.title}</span>
+          <span class="c">{caption}</span>
+        </figcaption>
+      </figure>
+    </li>
+  ))}
+</ul>
+
+<style lang="scss">
+  .grid {
+    display: grid;
+    gap: var(--jj-space-5);
+    margin: var(--jj-space-6) 0 0;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: 40rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    li {
+      margin: 0;
+    }
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  .frame {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: var(--jj-color-surface-2);
+    border: 1px solid var(--jj-color-border);
+    border-radius: var(--jj-radius-md);
+    transition: border-color var(--jj-duration-base) var(--jj-ease);
+
+    &:hover {
+      border-color: var(--jj-color-accent);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: var(--jj-focus-ring);
+    }
+
+    :global(.shot) {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top left;
+    }
+  }
+
+  .hint {
+    position: absolute;
+    right: var(--jj-space-2);
+    bottom: var(--jj-space-2);
+    display: inline-flex;
+    padding: var(--jj-space-2);
+    background: var(--jj-color-surface);
+    border: 1px solid var(--jj-color-border);
+    border-radius: var(--jj-radius-pill);
+    color: var(--jj-color-text-muted);
+  }
+
+  figcaption {
+    display: grid;
+    gap: var(--jj-space-1);
+    margin-top: var(--jj-space-3);
+    font-size: var(--jj-text-sm);
+  }
+
+  .t {
+    color: var(--jj-color-text);
+    font-weight: var(--jj-weight-medium);
+  }
+
+  .c {
+    color: var(--jj-color-text-muted);
+    font-family: var(--jj-font-mono);
+    font-size: var(--jj-text-xs);
+  }
+</style>

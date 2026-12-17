@@ -39,6 +39,11 @@ From 2019 to 2021 I was the top contributor on a client's payment platform. The 
 - **Refunds through an AWS SQS queue**, QR payments and webhooks.
 - Built on **Hapi, PostgreSQL and Redis**, with Jest/Mocha tests and Prometheus/Grafana monitoring.
 
+## Data-import SaaS
+
+From 2021 to 2022 I worked on the NestJS + GraphQL backend of a client's data-import platform.
+[Read the case study](/work/data-import-saas/).
+
 ## Architecture
 
 ```text
