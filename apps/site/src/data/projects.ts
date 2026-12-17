@@ -16,9 +16,11 @@ import flowLight from "../assets/projects/agents-task-flow-light.png";
 import gpChat from "../assets/projects/getpod-chat-view.png";
 import gpMenus from "../assets/projects/getpod-all-menus.png";
 import gpIntro from "../assets/projects/getpod-intro-poster.png";
-import diOrgs from "../assets/projects/data-import-orgs.webp";
+import diUpload from "../assets/projects/data-import-sdk-upload.webp";
+import diMatch from "../assets/projects/data-import-sdk-match.webp";
+import diReview from "../assets/projects/data-import-sdk-review.webp";
+import diPortal from "../assets/projects/data-import-supplier-portal.webp";
 import diModel from "../assets/projects/data-import-data-model.webp";
-import diOrgDetail from "../assets/projects/data-import-org-detail.webp";
 import diGraphql from "../assets/projects/data-import-graphql.webp";
 
 export type DiagramName = "getpod" | "content-studio" | "agents" | "payments";
@@ -179,7 +181,7 @@ export const projects: Project[] = [
   {
     name: "Data-import SaaS",
     tagline:
-      "A B2B platform where companies collect and map supplier and product data. I worked on the NestJS + GraphQL backend: organizations, data models, auth and pipeline analytics.",
+      "A B2B platform and embeddable importer where companies collect, map and validate supplier and product data. I worked on the NestJS + GraphQL backend: organizations, data models, auth and pipeline analytics.",
     org: "20Scoops CNX · client work",
     role: "Backend engineer",
     years: "2021 – 2022",
@@ -188,25 +190,36 @@ export const projects: Project[] = [
     cta: "Read case study",
     visibility: "private",
     // Re-run locally in Docker in Dec 2026 from the 2022 code: dummy config, outbound network blocked,
-    // fictional organizations and columns only. Product name hidden in the header.
+    // fictional data only, product name hidden. The importer's private ML matching package was not
+    // available, so a plain string-similarity stub stood in for it; the mapping shot says so.
     preview: {
       kind: "gallery",
       caption: "Local run with sample data",
       images: [
         {
-          title: "Organizations",
-          alt: "Admin console, Organization Management: a table of four fictional sample organizations (Acme Sample Co, Globex Demo GmbH, Initech Test Ltd, Umbrella Fake Inc) with URL, brand color and a Details button.",
-          src: diOrgs,
+          title: "Import: upload a file",
+          alt: "Embeddable importer, first step: an “Import product catalogue” drop zone for XLSX, CSV and XLS files with template downloads, and a five-step bar (Upload, Sheet Selection, Header Selection, Match Columns, Review Entries).",
+          src: diUpload,
         },
         {
-          title: "Data model columns",
+          title: "Import: map columns (matcher stubbed for local run)",
+          alt: "Importer Match Columns step for a sample product CSV: file headers such as Item Title, Article No., Product group, Unit price (EUR), Qty on hand and Listed mapped to the target columns, with category values like “Electronic” mapped to “Electronics”. The ML matching engine was replaced by a simple stub for this local run.",
+          src: diMatch,
+        },
+        {
+          title: "Import: review and validation",
+          alt: "Importer Review Entries step: a grid of ten sample products with four cells flagged, including a duplicate SKU, a missing SKU, a price written as “eur 42” and a tooltip that reads “Use the format ABC-1234”.",
+          src: diReview,
+        },
+        {
+          title: "Supplier portal",
+          alt: "Supplier onboarding portal for a fictional customer: a four-step bar (Company Information, Product Information, Summary, Confirm form request), a “Fill in the partnership form” button and CSV/Excel template downloads.",
+          src: diPortal,
+        },
+        {
+          title: "Admin: data model columns",
           alt: "Admin console, product data model: six sample columns (SKU, product name, category, price, in stock, EAN) with type, internal key, label and Required validation.",
           src: diModel,
-        },
-        {
-          title: "Organization settings",
-          alt: "Admin console, organization details form for the sample organization Acme Sample Co: name, meta title, description and a primary color picker.",
-          src: diOrgDetail,
         },
         {
           title: "GraphQL API",
