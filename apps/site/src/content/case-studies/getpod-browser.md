@@ -1,5 +1,5 @@
 ---
-# Concept level only. Numbers are lab results, not production; open questions are in the local review notes.
+# Concept level only. Numbers are lab results, not production.
 title: GetPod live browser
 summary: A live view, with sound, of the real browser an AI agent is using. I led the work to make the stream steady and the text sharp, and to add the sound.
 org: Crown Labs (Foundation Labs)
