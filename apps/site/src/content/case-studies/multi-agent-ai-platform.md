@@ -4,7 +4,7 @@ summary: My self-hosted multi-agent AI platform — specialized agents on Telegr
 org: Independent
 role: Builder & operator
 period: Jan 2026 – Present
-order: 3
+order: 4
 stack:
   - Claude Code
   - MCP

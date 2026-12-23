@@ -1,0 +1,128 @@
+---
+// Lab results as a real table with a bar per row, so every value is readable without color or hover.
+import type { LabRun } from "../data/caseStudyMedia";
+
+interface Props {
+  caption: string;
+  note: string;
+  runs: LabRun[];
+}
+
+const { caption, note, runs } = Astro.props;
+const max = Math.max(...runs.map((r) => r.freezes));
+---
+
+<figure class="lab">
+  <table>
+    <caption>{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Lab run</th>
+        <th scope="col">Freezes over 1s</th>
+        <th scope="col" class="num">
+          Longest gap
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {runs.map((r) => (
+        <tr class:list={{ fixed: r.fixed }}>
+          <th scope="row">{r.label}</th>
+          <td>
+            <span class="cell">
+              <span class="track" aria-hidden="true">
+                <span class="bar" style={`width: ${(r.freezes / max) * 100}%`} />
+              </span>
+              <span class="value">{r.freezes}</span>
+            </span>
+          </td>
+          <td class="num">{r.longestGap}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <figcaption>{note}</figcaption>
+</figure>
+
+<style lang="scss">
+  .lab {
+    margin: var(--jj-space-6) 0 0;
+    padding: var(--jj-space-5);
+    background: var(--jj-color-surface);
+    border: 1px solid var(--jj-color-border);
+    border-radius: var(--jj-radius-lg);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--jj-text-sm);
+  }
+
+  caption {
+    padding-bottom: var(--jj-space-3);
+    font-weight: var(--jj-weight-semibold);
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: var(--jj-space-3) var(--jj-space-3) var(--jj-space-3) 0;
+    border-top: 1px solid var(--jj-color-border);
+    text-align: left;
+  }
+
+  thead th {
+    border-top: 0;
+    color: var(--jj-color-text-muted);
+    font-weight: var(--jj-weight-regular);
+  }
+
+  tbody th {
+    font-weight: var(--jj-weight-medium);
+  }
+
+  td:nth-child(2) {
+    width: 45%;
+  }
+
+  .num {
+    padding-right: 0;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cell {
+    display: flex;
+    align-items: center;
+    gap: var(--jj-space-2);
+  }
+
+  .track {
+    flex: 1;
+    border-left: 1px solid var(--jj-color-border-strong);
+  }
+
+  .bar {
+    display: block;
+    height: var(--jj-space-3);
+    background: var(--jj-color-text-muted);
+    border-radius: 0 4px 4px 0;
+  }
+
+  .fixed .bar {
+    background: var(--jj-color-accent);
+  }
+
+  .value {
+    min-width: 2ch;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  figcaption {
+    margin-top: var(--jj-space-3);
+    color: var(--jj-color-text-muted);
+    font-size: var(--jj-text-sm);
+  }
+</style>

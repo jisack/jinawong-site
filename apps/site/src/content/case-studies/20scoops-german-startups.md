@@ -4,7 +4,7 @@ summary: Five years building web products for startups in a Hamburg-based ventur
 org: 20Scoops CNX
 role: Web Developer → Senior Web Developer
 period: Mar 2017 – Mar 2022
-order: 5
+order: 6
 stack:
   - React
   - Node.js

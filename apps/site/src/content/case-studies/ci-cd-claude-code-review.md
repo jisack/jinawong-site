@@ -4,7 +4,7 @@ summary: Built and maintained the CI/CD pipeline on GitHub Actions — PR checks
 org: Crown Labs (Foundation Labs)
 role: CI/CD owner
 period: "2026"
-order: 4
+order: 5
 stack:
   - GitHub Actions
   - Docker

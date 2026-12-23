@@ -4,7 +4,7 @@ summary: The GetPod desktop app. Security-first by design, because it lets AI ag
 org: Crown Labs (Foundation Labs)
 role: Main contributor
 period: "2026"
-order: 2
+order: 3
 stack:
   - Electron
   - React 19

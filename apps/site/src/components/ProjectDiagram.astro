@@ -24,6 +24,11 @@ interface Diagram {
   /** SVG path data; the "flow" edges are the ones that animate on hover. */
   edges: string[];
   flow: string[];
+  /** One caption next to an edge. */
+  label?: { x: number; y: number; text: string };
+  /** Numbered trouble spots on the drawing, explained by the notes below it. */
+  marks?: { x: number; y: number }[];
+  notes?: { x: number; y: number; lines: string[] };
 }
 
 const H = 36;
@@ -106,6 +111,27 @@ const diagrams: Record<DiagramName, Diagram> = {
     edges: [],
     flow: ["M128 84 H144 V125 H160", "M128 166 H144 V125", "M292 125 H302 V84 H312", "M302 125 V166 H312"],
   },
+  "live-browser": {
+    nodes: [
+      { x: 8, y: 60, w: 78, text: "browser" },
+      { x: 112, y: 60, w: 78, text: "encoder", accent: true },
+      { x: 216, y: 60, w: 72, text: "WebRTC" },
+      { x: 322, y: 60, w: 70, text: "viewer" },
+    ],
+    edges: ["M86 78 H112", "M190 78 H216", "M288 78 H322", "M357 60 V28 H47 V60"],
+    flow: [],
+    label: { x: 202, y: 18, text: "mouse + keyboard" },
+    marks: [
+      { x: 99, y: 108 },
+      { x: 151, y: 108 },
+      { x: 305, y: 108 },
+    ],
+    notes: {
+      x: 24,
+      y: 152,
+      lines: ["every frame rescaled: soft text", "bitrate changes: encoder restarts", "packets too large: lost frames"],
+    },
+  },
 };
 
 const { name, label } = Astro.props;
@@ -137,6 +163,32 @@ const d = diagrams[name];
       <rect x={n.x} y={n.y} width={n.w} height={H} rx="8" />
       <text x={n.x + n.w / 2} y={n.y + H / 2}>
         {n.text}
+      </text>
+    </g>
+  ))}
+  {d.label && (
+    <text class="edge-label" x={d.label.x} y={d.label.y}>
+      {d.label.text}
+    </text>
+  )}
+  {d.marks?.map((m, i) => (
+    <g class="mark">
+      <circle cx={m.x} cy={m.y} r="9" />
+      <text x={m.x} y={m.y}>
+        {i + 1}
+      </text>
+    </g>
+  ))}
+  {d.notes?.lines.map((line, i) => (
+    <g>
+      <g class="mark">
+        <circle cx={d.notes!.x} cy={d.notes!.y + i * 30} r="9" />
+        <text x={d.notes!.x} y={d.notes!.y + i * 30}>
+          {i + 1}
+        </text>
+      </g>
+      <text class="note" x={d.notes!.x + 20} y={d.notes!.y + i * 30}>
+        {line}
       </text>
     </g>
   ))}
@@ -202,6 +254,30 @@ const d = diagrams[name];
     fill: var(--jj-color-text);
     font-size: 13px;
     text-anchor: middle;
+  }
+
+  .edge-label {
+    fill: var(--jj-color-text-muted);
+    font-size: 11px;
+    text-anchor: middle;
+  }
+
+  .mark circle {
+    fill: var(--jj-color-accent);
+  }
+
+  .mark text {
+    dominant-baseline: central;
+    fill: var(--jj-color-accent-contrast);
+    font-size: 11px;
+    font-weight: 700;
+    text-anchor: middle;
+  }
+
+  .note {
+    dominant-baseline: central;
+    fill: var(--jj-color-text);
+    font-size: 13px;
   }
 
   .accent rect {

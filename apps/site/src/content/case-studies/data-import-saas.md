@@ -10,7 +10,7 @@ summary: A B2B platform and embeddable importer where companies collect, map and
 org: 20Scoops CNX · client work
 role: Backend engineer
 period: 2021 – 2022
-order: 6
+order: 7
 stack:
   - NestJS
   - GraphQL

@@ -6,8 +6,10 @@ import { thumbFor } from "../../data/caseStudyMedia";
 import { getCaseStudies } from "../../lib/caseStudies";
 
 const studies = await getCaseStudies();
-// With the featured card on its own row, an even count leaves the last card alone: let it span the row.
-const lastIsAlone = studies.length % 2 === 0;
+// The featured card and cards with an image take a full row. If the rest is an odd number, the last one would
+// sit alone: let it span the row too.
+const half = studies.filter((s, i) => i > 0 && !thumbFor(s.id));
+const alone = half.length % 2 === 1 ? half.at(-1)?.id : undefined;
 ---
 
 <Base title="Work" description="Case studies: the problem, what I built, the stack and the outcome.">
@@ -26,7 +28,7 @@ const lastIsAlone = studies.length % 2 === 0;
           study={s}
           index={i}
           featured={i === 0}
-          wide={lastIsAlone && i === studies.length - 1}
+          wide={i > 0 && (Boolean(thumbFor(s.id)) || s.id === alone)}
           thumb={thumbFor(s.id)}
           headingLevel={2}
         />

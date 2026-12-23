@@ -16,6 +16,7 @@ import flowLight from "../assets/projects/agents-task-flow-light.png";
 import gpChat from "../assets/projects/getpod-chat-view.png";
 import gpMenus from "../assets/projects/getpod-all-menus.png";
 import gpIntro from "../assets/projects/getpod-intro-poster.png";
+import gbCompare from "../assets/projects/getpod-browser-before-after.png";
 import diUpload from "../assets/projects/data-import-sdk-upload.webp";
 import diMatch from "../assets/projects/data-import-sdk-match.webp";
 import diReview from "../assets/projects/data-import-sdk-review.webp";
@@ -23,7 +24,7 @@ import diPortal from "../assets/projects/data-import-supplier-portal.webp";
 import diModel from "../assets/projects/data-import-data-model.webp";
 import diGraphql from "../assets/projects/data-import-graphql.webp";
 
-export type DiagramName = "getpod" | "content-studio" | "agents" | "payments" | "data-import";
+export type DiagramName = "getpod" | "content-studio" | "agents" | "payments" | "data-import" | "live-browser";
 
 export interface GalleryImage {
   /** Short name, shown as the lightbox heading. */
@@ -62,6 +63,8 @@ export interface Project {
   /** Private work shows a "Private · case study" badge instead of public links. */
   visibility: "public" | "private";
   links?: ProjectLink[];
+  /** Full-width card on wide screens (the first card always is). */
+  featured?: boolean;
   preview: ProjectPreview;
 }
 
@@ -105,6 +108,19 @@ export const dataImportShots: GalleryImage[] = [
   },
 ];
 
+/**
+ * GetPod live browser: a real encoder test run in Dec 2026 on a fictional sample page. One screen capture was
+ * encoded twice at the same target bitrate, with the original and the changed picture settings. The frame is the
+ * one with the median "before" score, cropped and enlarged 2x without smoothing. Not a live session.
+ */
+export const liveBrowserShots: GalleryImage[] = [
+  {
+    title: "Before and after: same frame, same target bitrate",
+    alt: "The same crop of a sample order table, side by side. Before: letters and lines are smeared with blocky marks. After: item names, SKUs and table lines are sharp.",
+    src: gbCompare,
+  },
+];
+
 export const projects: Project[] = [
   {
     name: "GetPod",
@@ -140,6 +156,19 @@ export const projects: Project[] = [
         },
       ],
     },
+  },
+  {
+    name: "GetPod live browser",
+    tagline: "A live view of an AI agent's browser. I led the work to make it steady and sharp.",
+    org: "Crown Labs (Foundation Labs)",
+    role: "Led stability and picture quality",
+    years: "2026",
+    stack: ["Go", "WebRTC", "Video encoding", "Load testing"],
+    href: "/work/getpod-browser/",
+    cta: "Read case study",
+    visibility: "private",
+    featured: true,
+    preview: { kind: "gallery", caption: "Lab test · sample page · same target bitrate", images: liveBrowserShots },
   },
   {
     name: "Content Studio",

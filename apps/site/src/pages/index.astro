@@ -167,7 +167,7 @@ const ticker = toolbox.flatMap((g) => g.items);
     </div>
     <ul class="work">
       {projects.map((p, i) => (
-        <ProjectCard project={p} index={i} featured={i === 0} />
+        <ProjectCard project={p} index={i} featured={i === 0 || p.featured} />
       ))}
     </ul>
     <Lightbox />

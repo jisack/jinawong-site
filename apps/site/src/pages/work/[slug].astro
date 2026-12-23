@@ -2,6 +2,7 @@
 import { render } from "astro:content";
 import { MetricStat, Tag } from "@jj/ui";
 import CaseStudyGallery from "../../components/CaseStudyGallery.astro";
+import LabRuns from "../../components/LabRuns.astro";
 import Icon from "../../components/Icon.astro";
 import Lightbox from "../../components/Lightbox.astro";
 import PageHero from "../../components/PageHero.astro";
@@ -78,17 +79,24 @@ const media = mediaFor(entry.id);
       <Content />
       {media?.diagram && (
         <>
-          <h2>Architecture</h2>
+          <h2>{media.diagram.heading ?? "Architecture"}</h2>
           <figure class="diagram">
             <ProjectDiagram name={media.diagram.name} label={media.diagram.alt} />
             {media.diagram.note && <figcaption>{media.diagram.note}</figcaption>}
           </figure>
         </>
       )}
+      {media?.lab && (
+        <>
+          <h2>{media.lab.heading}</h2>
+          <LabRuns caption={media.lab.caption} note={media.lab.note} runs={media.lab.runs} />
+        </>
+      )}
       {media?.gallery && (
         <>
-          <h2>Screens</h2>
+          <h2>{media.gallery.heading ?? "Screens"}</h2>
           <CaseStudyGallery id={entry.id} caption={media.gallery.caption} images={media.gallery.images} />
+          {media.gallery.note && <p class="note">{media.gallery.note}</p>}
         </>
       )}
       <h2>Outcome</h2>
@@ -236,6 +244,11 @@ const media = mediaFor(entry.id);
       color: var(--jj-color-text-muted);
       font-size: var(--jj-text-sm);
     }
+  }
+
+  .note {
+    color: var(--jj-color-text-muted);
+    font-size: var(--jj-text-sm);
   }
 
   .problem {
