@@ -1,4 +1,4 @@
-// Profile facts. Source of truth: resume-C2. Anything new here must be
+// Profile facts. Source of truth: resume B (2026-12-23). Anything new here must be
 // confirmable by Jinawong before it ships.
 
 export const profile = {
@@ -58,14 +58,14 @@ export interface ExperienceEntry {
 
 export const experience: ExperienceEntry[] = [
   {
-    period: "Jun 2022 – Present",
+    period: "May 2022 – Present",
     title: "Senior Full-Stack Engineer",
     org: "Crown Labs",
     orgNote: "Foundation Labs Co., Ltd., Thailand",
     current: true,
     points: [
       "GetPod platform and desktop app across a TypeScript + Go monorepo.",
-      "Kittycorn (DeFi): NestJS + GraphQL backend, Next.js dashboard, Uniswap V4 subgraph.",
+      "DeFi app (pre-launch), main backend contributor: NestJS API, admin dashboard, subgraph.",
     ],
   },
   {
@@ -78,13 +78,7 @@ export const experience: ExperienceEntry[] = [
     ],
   },
   {
-    period: "Dec 2021 – May 2022",
-    title: "Full-stack Developer",
-    org: "nuvo",
-    points: ["Built and maintained full-stack web apps, frontend and backend, in a fast-paced product team."],
-  },
-  {
-    period: "Mar 2016 – May 2022",
+    period: "Mar 2017 – Mar 2022",
     title: "Web Developer → Senior Web Developer",
     org: "20Scoops CNX",
     orgNote: "Chiang Mai — product-engineering arm of Hamburg-based 20Scoops Venture Capital",
@@ -92,10 +86,16 @@ export const experience: ExperienceEntry[] = [
       "Built web products for German startups in the venture portfolio, collaborating remotely in English with German founders and product owners.",
       "Handled architecture decisions and code reviews, mentored developers, and wrote the team's Hapi boilerplate generator.",
       "Payment platform (2019–21), top contributor: Stripe Connect payouts and fees, PayPal, Braintree, an SQS refund queue, QR payments and webhooks on Hapi, PostgreSQL and Redis; Jest/Mocha, Prometheus/Grafana.",
-      "Document SaaS (2021–22), backend lead: Nx, NestJS + GraphQL + MongoDB, AWS S3, React/Angular uploader SDKs, Cypress + Jest.",
+      "nuvo, data-import SaaS (client, 2021–22), backend lead: Nx, NestJS + GraphQL + MongoDB, AWS S3, React/Angular uploader SDKs, Cypress + Jest.",
       "Insurance-broker suite (2017–22), lead contributor: Express + MongoDB services, Vue + Vuex apps and a shared Vue component library, socket.io.",
       "Events platform (2017–18): Laravel + Vue + MySQL apps with PHPUnit tests.",
     ],
+  },
+  {
+    period: "Feb 2016 – Mar 2017",
+    title: "Backend Developer",
+    org: "Wisdomlanna",
+    points: ["PHP, Laravel, MySQL."],
   },
 ];
 

@@ -3,7 +3,7 @@
 # TODO(confirm): product and client names stay out until Jinawong confirms they may be shown.
 # TODO(confirm): role title "Backend engineer" (the scan suggests a backend lead role).
 # TODO(confirm): whether Jinawong also worked on the importer SDK itself — until then, backend support only.
-# TODO(confirm): profile.ts already lists "Full-stack Developer · nuvo, Dec 2021 – May 2022" — reconcile org/role with that.
+# Org confirmed 2026-12-23: client work under 20Scoops CNX, not a separate employer.
 # TODO(confirm): exact period (commits run Jun 2021 – May 2022) before tightening "2021 – 2022".
 title: Data-import SaaS
 summary: A B2B platform and embeddable importer where companies collect, map and validate supplier and product data.

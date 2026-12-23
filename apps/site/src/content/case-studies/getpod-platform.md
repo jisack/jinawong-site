@@ -3,7 +3,7 @@ title: GetPod platform
 summary: A cloud dev-environment platform. I work across the web dashboard, the admin console and the Go APIs behind them.
 org: Crown Labs (Foundation Labs)
 role: Senior Full-Stack Engineer
-period: Jun 2022 – Present
+period: May 2022 – Present
 order: 1
 stack:
   - Next.js 15

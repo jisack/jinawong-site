@@ -5,7 +5,7 @@ title: Short project name # 3–60 characters
 summary: One sentence that says what it is and why it matters, for cards and search results. # 40–180 characters
 org: Company or "Independent"
 role: Your role
-period: Jan 2024 – Present # or "Mar 2016 – May 2022", or "2026"
+period: Jan 2024 – Present # or "Mar 2017 – Mar 2022", or "2026"
 order: 99 # position in lists, 1 = first
 stack: # 2–10 items
   - TypeScript

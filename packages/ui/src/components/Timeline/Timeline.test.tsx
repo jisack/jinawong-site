@@ -3,13 +3,13 @@ import { Timeline } from "./Timeline";
 
 const items = [
   {
-    period: "Jun 2022 – Present",
+    period: "May 2022 – Present",
     title: "Senior Full-Stack Engineer",
     org: "Crown Labs",
     current: true,
     points: ["GetPod platform and desktop app."],
   },
-  { period: "Mar 2016 – May 2022", title: "Web Developer", org: "20Scoops CNX", orgNote: "Chiang Mai" },
+  { period: "Mar 2017 – Mar 2022", title: "Web Developer", org: "20Scoops CNX", orgNote: "Chiang Mai" },
 ];
 
 describe("Timeline", () => {
@@ -27,7 +27,7 @@ describe("Timeline", () => {
 
   it("renders periods, titles and notes", () => {
     render(<Timeline items={items} />);
-    expect(screen.getByText("Mar 2016 – May 2022")).toBeInTheDocument();
+    expect(screen.getByText("Mar 2017 – Mar 2022")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /Web Developer · 20Scoops CNX/ })).toBeInTheDocument();
     expect(screen.getByText("Chiang Mai")).toBeInTheDocument();
   });

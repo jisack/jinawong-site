@@ -6,10 +6,9 @@ const meta = {
   component: Timeline,
   args: {
     items: [
-      { period: "Jun 2022 – Present", title: "Senior Full-Stack Engineer", org: "Crown Labs", current: true },
-      { period: "Dec 2021 – May 2022", title: "Full-stack Developer", org: "nuvo" },
+      { period: "May 2022 – Present", title: "Senior Full-Stack Engineer", org: "Crown Labs", current: true },
       {
-        period: "Mar 2016 – May 2022",
+        period: "Mar 2017 – Mar 2022",
         title: "Web Developer → Senior Web Developer",
         org: "20Scoops CNX",
         orgNote: "Chiang Mai",

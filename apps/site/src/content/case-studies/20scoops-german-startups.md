@@ -1,9 +1,9 @@
 ---
 title: "20Scoops: products for German startups"
-summary: Six years building web products for startups in a Hamburg-based venture portfolio, from Chiang Mai.
+summary: Five years building web products for startups in a Hamburg-based venture portfolio, from Chiang Mai.
 org: 20Scoops CNX
 role: Web Developer → Senior Web Developer
-period: Mar 2016 – May 2022
+period: Mar 2017 – Mar 2022
 order: 5
 stack:
   - React
@@ -21,7 +21,7 @@ outcome:
   - Grew from web developer to senior, owning architecture decisions and code reviews.
   - Mentored developers on the team.
 metrics:
-  - value: 6+
+  - value: "5"
     label: years building for German startups
 ---
 

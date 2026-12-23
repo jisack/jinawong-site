@@ -3,7 +3,7 @@ import { cx } from "../../lib/cx";
 import styles from "./Timeline.module.scss";
 
 export interface TimelineItem {
-  /** Human-readable period, e.g. "Jun 2022 – Present". */
+  /** Human-readable period, e.g. "May 2022 – Present". */
   period: string;
   title: string;
   org: string;
