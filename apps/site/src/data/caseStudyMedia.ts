@@ -23,9 +23,9 @@ export interface CaseStudyMedia {
 export const caseStudyMedia: Record<string, CaseStudyMedia> = {
   "getpod-browser": {
     diagram: {
-      heading: "Where the picture broke",
+      heading: "Where picture and sound broke",
       name: "live-browser",
-      alt: "Diagram: video goes from the browser to the encoder, then over WebRTC to the viewer, and mouse and keyboard input goes back. Three marked problems: 1, every frame rescaled between browser and encoder; 2, bitrate changes restarted the encoder; 3, packets too large on the way to the viewer.",
+      alt: "Diagram: the browser's picture and sound go through separate video and audio encoders, then together over WebRTC to the viewer. Mouse and keyboard input goes back. Four marked problems: 1, every frame rescaled before the video encoder; 2, bitrate changes restarted the video encoder; 3, packets too large on the way to the viewer; 4, uneven timing on the audio stream.",
       note: "High-level only.",
     },
     // All four recorded runs, including the fixed-bitrate run that still froze twice.

@@ -159,11 +159,12 @@ export const projects: Project[] = [
   },
   {
     name: "GetPod live browser",
-    tagline: "A live view of an AI agent's browser. I led the work to make it steady and sharp.",
+    tagline:
+      "A live view of an AI agent's browser, with sound. I led the work to make it steady and sharp, and to add the sound.",
     org: "Crown Labs (Foundation Labs)",
-    role: "Led stability and picture quality",
+    role: "Led stability, picture quality and live sound",
     years: "2026",
-    stack: ["Go", "WebRTC", "Video encoding", "Load testing"],
+    stack: ["Go", "WebRTC", "Video encoding", "Live audio", "Load testing"],
     href: "/work/getpod-browser/",
     cta: "Read case study",
     visibility: "private",
