@@ -54,6 +54,8 @@
 
   &:hover:not(:disabled) {
     background: var(--jj-color-accent-hover);
+    // Restated so a page-level `a:hover` color can't win over `.primary` when the button is a link.
+    color: var(--jj-color-accent-contrast);
     box-shadow: var(--jj-shadow-glow);
     transform: translateY(-1px);
   }

@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { compile } from "sass";
 import { Button } from "./Button";
 
 describe("Button", () => {
@@ -42,5 +43,21 @@ describe("Button", () => {
     );
     await userEvent.click(screen.getByRole("button"));
     expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the primary label readable when a page styles a:hover", () => {
+    // jsdom can't hover, so :hover becomes a class of equal specificity and the real cascade runs.
+    const { css } = compile("src/components/Button/Button.module.scss");
+    const style = document.createElement("style");
+    style.textContent = `a:hover { color: var(--jj-color-accent-hover); } ${css}`.replaceAll(":hover", ".is-hovered");
+    document.head.append(style);
+    render(
+      <Button href="/work/" className="is-hovered">
+        View work
+      </Button>,
+    );
+    const { color } = getComputedStyle(screen.getByRole("link"));
+    style.remove();
+    expect(color).toBe("var(--jj-color-accent-contrast)");
   });
 });
